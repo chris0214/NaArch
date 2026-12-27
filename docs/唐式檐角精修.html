@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>檐下观构　·　唐式庑殿精修 ｜ NaTang 1.1</title>
+<style>
+:root{--paper:#f4f0e6;--rule:#cbc5b5;--ink:#30342f;--red:#8f3b27;--muted:#69685c;--blue:#20443f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.74 "Microsoft YaHei",sans-serif}
+main{max-width:1550px;margin:auto;padding:0 clamp(15px,4vw,74px)}
+nav,header,footer,.row,figcaption,.toolbar,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+header,footer,figcaption,.toolbar{justify-content:space-between}
+header,footer{padding:19px 0;border-bottom:1px solid var(--rule);font-size:14px}
+b{letter-spacing:.07em;font:600 17px Georgia,"SimSun",serif}
+a{color:var(--red);text-decoration:underline;text-decoration-color:#913b2750;text-underline-offset:5px}
+a:hover{text-decoration-color:currentColor}
+h1,h2,h3{font:600 clamp(32px,3.5vw,54px)/1.23 "Songti SC",SimSun,serif;margin:0;letter-spacing:.03em}
+h2{font-size:clamp(24px,2.2vw,34px)}h3{font-size:24px}
+h1 small{font-size:.54em;color:var(--muted);display:inline-block}
+p{margin:9px 0}.over{margin:0 0 9px;color:var(--red);font-size:12px;letter-spacing:.16em}
+section{padding:30px 0;border-top:1px solid var(--rule)}
+.heading{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0 20px}
+.heading p:not(.over){color:var(--muted);max-width:35em;font-size:14px;margin:0}
+button{border:none;padding:7px 14px;cursor:pointer;background:none;color:var(--ink);font:inherit}
+button[aria-pressed=true]{background:var(--blue);color:white}
+button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.toolbar{margin-bottom:13px}.toolbar .row{gap:4px}
+figure{margin:0}.panels{display:grid;grid-template-columns:minmax(0,1fr) clamp(268px,23vw,345px)}
+aside{background:#e9e2d4;padding:clamp(18px,2.35vw,40px);display:flex;justify-content:center;flex-direction:column;gap:13px}
+aside p{margin:0}aside .over{margin:0}aside a{font-size:14px}
+.stage{display:grid;position:relative;isolation:isolate;align-content:center;background:#161e24;overflow:hidden;--split:38%}
+.stage img{display:block;width:100%;grid-area:1/1;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.divider{pointer-events:none;position:absolute;inset:0 auto 0 var(--split);width:2px;background:#fff9e1}
+.divider:after{content:'↔';position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:37px;height:37px;line-height:34px;text-align:center;border-radius:50%;background:var(--paper);color:var(--blue);font:24px/35px Georgia}
+.stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
+.stage input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.stage:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.tag{position:absolute;top:13px;background:#121819bd;color:white;letter-spacing:.09em;padding:4px 12px;font-size:12px;pointer-events:none}
+.left{left:13px}.right{right:13px}
+figcaption,.note{color:var(--muted);font-size:13px;padding:12px 0}
+.plain{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.single{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:clamp(20px,3.7vw,56px);align-items:center;margin:19px 0 0}
+#inspect{display:grid;place-items:center;background:#26313a;cursor:zoom-in}
+#inspect img{width:100%;aspect-ratio:1.76;object-fit:contain;max-height:71vh}
+#reads{display:flex;gap:3px;flex-wrap:wrap;margin:16px 0 8px}
+#reads button{padding:7px 12px;font-size:14px}
+#reads button[aria-pressed=true]{background:var(--red)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,66px);margin-top:20px}
+.cols img{width:100%;display:block;background:#202b35;margin-bottom:20px}
+footer{border-top:1px solid var(--rule);border-bottom:none;padding-bottom:36px}
+@media(max-width:980px){.panels,.single{grid-template-columns:1fr}aside{gap:8px}.heading{align-items:start}.heading p:not(.over){max-width:none}.toolbar{margin-top:7px}}
+@media(max-width:660px){body{font-size:14px}header nav,footer nav{gap:4px 14px}header,footer{font-size:13px;padding:14px 0}.heading{padding:19px 0}.heading p:not(.over){font-size:13px}section{padding:20px 0}.stage .tag{top:5px;font-size:11px;padding:2px 6px}.left{left:5px}.right{right:5px}.divider:after{font-size:18px;width:28px;height:28px;line-height:27px}.toolbar{gap:8px}.toolbar button,#reads button{padding:6px 9px;font-size:13px}.cols{grid-template-columns:1fr}#inspect img{aspect-ratio:auto}h1 small{display:block;margin-top:6px}}
+</style></head><body><main>
+<header><b>NaRoof　/　唐式殿堂</b><nav><a href="唐式木作细部.html">1.2 木作拆件 ↗</a><a href="../examples/NaTang_Foguang.hip">打开现行佛光寺样板</a><a href="../assets/otls/NaTang.hda">独立节点</a><a href="唐式殿堂使用说明.md">取值依据</a><a href="唐式殿堂图册.html#fo">完整图册 ↗</a></nav></header>
+<div class="heading"><div><p class="over">NaTang　/　1.1　　木构细读</p><h1>檐下观构　<small>转角、双下昂与翼角椽</small></h1></div>
+<p>拖动分界线对照两版构件。两张图使用相同相机、材质和灯光，<br>均由 Houdini 模型导出，再经 Blender Cycles 渲染。</p></div>
+<div class="toolbar"><div class="row"><button data-scene="angle" aria-pressed="true">翼角全貌</button><button data-scene="below" aria-pressed="false">仰看转角</button></div>
+<div class="row"><button data-value="100">看旧版</button><button data-value="50">对半看</button><button data-value="0">看精修版</button></div></div>
+<figure><div class="panels">
+<div class="stage" id="stage">
+<img id="after" alt="精修后" src="images/tang/foangle.webp">
+<img id="before" alt="精修前" src="images/tang/oldangle.webp">
+<div class="divider"></div><span class="tag left">1.0　原版</span><span class="tag right">1.1　精修</span>
+<input type="range" id="split" aria-label="旧版所占比例" min="0" max="100" value="38"></div>
+<aside><p class="over">01　/　两版对照</p><h2 id="title">檐头怎样转过来？</h2>
+<p id="explain">沿两条檐边看向同一个角。两边的圆椽在檐头逐渐收方，靠近角梁的椽子逐根转向。每根椽子按自己和角梁的交点截长。</p>
+<p class="plain">斜向由两层角昂和上方的由昂支承。由昂上竖起的小件叫宝瓶，它托到大角梁底面。</p>
+<a id="large" href="images/tang/foangle.webp" target="_blank" rel="noopener">打开精修原图 ↗</a></aside></div>
+<figcaption><span>图中模型为七间庑殿。单独观察各层时保留它们在整殿里的位置。</span><a id="previous" href="images/tang/oldangle.webp" target="_blank" rel="noopener">打开旧版原图 ↗</a></figcaption></figure>
+<section id="parts">
+<p class="over">02　/　拆开观察</p><h2>从一朵斗栱看到一片屋檐</h2>
+<div id="reads"></div>
+<div class="single">
+<a id="inspect" target="_blank" rel="noopener" href="images/tang/focorner.webp"><img id="piece" src="images/tang/focorner.webp" alt="转角铺作"></a>
+<div aria-live="polite"><h3 id="partname"></h3><p id="what"></p><p class="plain" id="rule"></p><p class="note" id="where"></p><a id="hires" href="images/tang/focorner.webp" target="_blank" rel="noopener">看大图 ↗</a></div>
+</div></section>
+<section id="variations"><p class="over">03　/　改一改柱网</p><h2>同一套构造，两种面阔</h2>
+<div class="cols">
+<article><a href="images/tang/fo.webp"><img src="images/tang/fo.webp" alt="七间庑殿"></a>
+<h3>七间　·　研究样板</h3><p>中间五间各 5.04 米，尽间各 4.41 米。沿外圈布置十八朵普通柱头铺作、四朵转角铺作，另有二十二朵补间铺作。</p></article>
+<article><a href="images/tang/fofive.webp"><img src="images/tang/fofive.webp" alt="五间派生庑殿"></a>
+<h3>五间　·　派生设计</h3><p>面阔改为五间，中部开间倍率 1.04，两端 0.87，进深 0.92，檐槫外出椽 1.14，角部缓起 0.62。各面重新排椽，仍保留四套转角。</p></article></div>
+</section>
+<section>
+<p class="over">04　/　从资料到参数</p><h2>哪些能量出来，哪些还要推定？</h2><div class="cols">
+<div>据<a href="https://www.kaah.or.kr/download/mailing/kaah_seminar_presentation1_1.pdf#page=28">调查剖面</a>，模型用水平 47 分、升高 21 分控制两根下昂的共同斜度。<a href="https://www.kaah.or.kr/download/mailing/kaah_seminar_presentation1_1.pdf#page=17">实拍檐下图</a>与<a href="https://m.thepaper.cn/baijiahao_13478440">梁思成的调查记录</a>用于核对椽头、补间和出跳关系。</div>
+<div>参考<a href="https://www.sohu.com/a/769740471_121123754">《五台佛光寺东大殿翼角构造之新解》</a>推演隐藏的昂尾。翼角转向、宝瓶轮廓和局部截面可用于设计试验。未逐榫复刻，亦未做结构验算。<a href="唐式殿堂使用说明.md">查看每项取值 ↗</a></div></div>
+</section><footer><span>NaTang　/　Houdini 22</span><nav><a href="index.html">工程总览 ↗</a></nav></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), file=id=>'images/tang/'+id+'.webp';
+function slide(p){
+  $('stage').style.setProperty('--split',p+'%');
+  $('split').value=p;
+  document.querySelector('.left').hidden=p<21;
+  document.querySelector('.right').hidden=p>79;
+  document.querySelector('.divider').hidden=p<1||p>99;
+  document.querySelectorAll('[data-value]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.value===String(p)));
+}
+function compare(id){
+  $('large').href=$('after').src=file('fo'+id);
+  $('previous').href=$('before').src=file('old'+id);
+  document.querySelectorAll('[data-scene]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.scene===id));
+  if(id==='below'){
+    $('title').textContent='在角柱上方找三条线';
+    $('explain').textContent='先看正面和侧面的两对下昂，再看两者正中的斜线。横向的瓜子栱和慢栱在这里接成十字，最上方可见宝瓶。';
+  }else{
+    $('title').textContent='檐头怎样转过来？';
+    $('explain').textContent='从两条檐边看向同一个角。两边的圆椽在檐头逐渐收方，靠近角梁的椽子逐根转向。每根椽子按自己和角梁的交点截长。';
+  }
+}
+$('split').oninput=e=>slide(+e.target.value);
+document.querySelectorAll('[data-value]').forEach(el=>el.onclick=()=>slide(+el.dataset.value));
+document.querySelectorAll('[data-scene]').forEach(el=>el.onclick=()=>compare(el.dataset.scene));
+const details=[
+['focorner','转角全组','正、侧、斜三向交会','从柱顶的栌斗往上看，两层华栱先沿三个方向挑出。第二跳上的两组横栱在角平分线交会，露在角柱两侧的昂头分别排成一线。','后方保留通向内圈的角乳栿和草栿，便于看清斜向木件伸向哪里。','转角铺作 · 正侧与角昂'],
+['fojoint','角昂与宝瓶','宝瓶托住角梁','沿角柱上方的斜线，先看两层角昂，再找上面的由昂。由昂头做出承托面，上立宝瓶。','这幅图卸下了角梁。宝瓶高度由上部大角梁底面反推，改变出檐、举高或角柱升起时一并重算。','转角铺作 · 正侧与角昂'],
+['foaxis','双下昂','昂头挑出，昂尾上抬','由檐口向里追踪两根斜木。朝外一端斜削成尖，朝内一端按承压面各自截断。两根昂的长度随斜率变化。','默认平出 47 分、升高 21 分，斜角约 24.08°。这是正投影中两根下昂的斜度。','仅外檐典型一朵'],
+['foprofile','正侧投影','两根昂的后尾落在哪儿？','柱头上方的两根斜木向同一条上梁的底面靠拢。不同高度的昂尾沿同一斜率延伸，长短自然不同。','此图是沿柱列看过去的正交渲染，展示柱头做法。转角的昂尾另按相邻枋和角草栿处理。','仅外檐典型一朵'],
+['fofield','补间','柱间的小铺作','两跳华栱从枋上挑出，底下不加大栌斗，也不另设下昂。端头水平而斜削的木件是耍头。','每间沿柱心连线取中点放一朵，改开间时重新定位。可在「铺作与举折」关闭补间。','补间铺作 · 一朵'],
+['fowing','翼角椽','从椽头看向角梁','光线较亮的是一根根收成方头的圆椽。大角梁斜着伸出，较短的子角梁贴在它的前段。','七间样板中有 104 根椽进入翼角区。这里单独显示其中一角，两侧的椽长依次变化。','翼角椽与大小角梁'],
+['fotop','排椽方向','先排檐头，再找交点','在接近垂直仰视的方向，可以看出椽子渐次张开的角度。改变檐深后，程序沿各自的方向重新求与角梁的交点。','「翼角椽转向」可调到零观察平行方案。程序还会限制转向，给相邻圆椽留出间距。','翼角椽与大小角梁'],
+['fostruct','卸去望板','把上下两层合起来','卸去瓦片和椽上铺的望板，沿角柱上方可以连续看到斗栱、宝瓶、大角梁和翼角椽。','单独输出各层时，几何仍保留整殿的坐标。','卸瓦与望板 · 仰视木架'],
+['foeave','柱头仰视','单层椽与重唇瓦','横向看去，每朵大的柱头铺作之间有一朵小的补间铺作。最上方留出深檐，檐边用两道弧形唇表示重唇板瓦。','瓦垄与椽距各自排布。收方椽头和重唇两项均可单独关闭。','整殿 · 按下方开关']
+];
+function show(data){
+ const [id,label,name,what,rule,where]=data;
+ $('piece').src=$('inspect').href=$('hires').href=file(id);
+ $('piece').alt=name;$('partname').textContent=name;$('what').textContent=what;$('rule').textContent=rule;
+ $('where').textContent='Houdini　/　分层输出 → 观察范围 → '+where;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===id));
+}
+for(const item of details){
+ const b=document.createElement('button');b.textContent=item[1];b.dataset.view=item[0];
+ b.onclick=()=>{show(item);history.replaceState(null,'','#'+item[0])};$('reads').appendChild(b);
+}
+slide(38);
+function openDetail(){
+ const linked=details.find(x=>x[0]===location.hash.slice(1));
+ if(!linked)return;
+ show(linked);
+ $('parts').scrollIntoView();
+}
+window.addEventListener('hashchange',openDetail);
+show(details[0]);openDetail();
+</script><footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

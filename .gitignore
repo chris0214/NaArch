@@ -1,0 +1,38 @@
+# Build, test and rendering output
+/work/
+/previews/
+/dist/
+/references/
+**/backup/
+**/bak/
+*.hip~
+*.hda~
+*.hipnc
+*.hdanc
+*.hiplc
+*.hdalc
+*.bgeo*
+*.exr
+*.rat
+*.obj
+*.fbx
+*.log
+*.tmp
+*.zip
+
+# Houdini session files and Python caches
+*.lock
+*.autosave
+*.py[cod]
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Local settings
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

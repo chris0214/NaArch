@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>木作细部 · 唐式殿堂 1.2 | NaRoof</title>
+<style>
+:root{--paper:#f4f1e9;--ink:#222e2b;--faint:#605f58;--line:#d4ccbd;--red:#933d25;--accent:#19473f;--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0 auto;width:min(94%,1430px);padding:0 16px 32px}
+a,button{color:inherit;font:inherit;cursor:pointer}a{color:var(--red);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b99980}
+a:hover{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #de9e4e;outline-offset:3px}
+header,footer,.heading,.scale,nav,.cap,.modes{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}header b{font:700 18px var(--serif);letter-spacing:2px}
+nav{gap:24px}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:36px}
+.heading{margin:34px 0 18px;align-items:end}.heading p,.over{color:var(--red);letter-spacing:2px;font-size:13px;font-weight:600;margin:0 0 7px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.28;margin:0}h1{font-size:clamp(31px,3.5vw,56px);letter-spacing:.07em}h1 small{font-size:.45em;letter-spacing:.09em;color:var(--faint)}
+button{background:none;border:1px solid transparent;padding:6px 13px;line-height:1.6;font-size:15px;border-radius:2px}
+button:hover{background:#e6e1d7}button[aria-pressed=true]{background:var(--accent);color:white}
+.models{border:1px solid var(--line);display:flex;padding:3px;gap:4px}.models button{padding:7px 19px}
+.modes{gap:4px;justify-content:start;padding:10px 0;border-top:1px solid var(--line)}
+.main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(298px,.92fr);background:#e9e3d6}
+figure{margin:0}.screen{display:grid;min-width:0;position:relative;align-items:center;background:#343e48;height:clamp(470px,44vw,752px)}
+.screen img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;position:absolute;inset:0}
+.count{position:absolute;inset:17px auto auto 19px;letter-spacing:.14em;color:white;font:13px "Consolas",monospace;padding:4px 7px;background:#18252b80;pointer-events:none}
+#open{position:absolute;inset:0}.copy{padding:clamp(20px,3vw,54px);display:flex;flex-direction:column;justify-content:center}
+h2{font-size:clamp(26px,2.35vw,38px)}.copy p{margin:16px 0 0}.copy .info{margin:20px 0;border-block:1px solid #ccc4b4;padding:14px 0;font-size:14px;line-height:1.8;color:#4e544c}
+.cap{font-size:14px;color:var(--faint);margin:10px 0 0}#hip{align-self:start}
+section+section{border-top:1px solid var(--line);padding-top:34px;margin-top:42px}
+.scale{padding:15px 0 14px}.scale .modes{padding:0;border:0}.hint{font-size:14px;color:var(--faint)}
+#compare{position:relative;user-select:none;background:#343e48;aspect-ratio:1.57;--position:42%;overflow:hidden}
+#compare img,#split{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#before{clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+#split{appearance:none;opacity:.001;cursor:ew-resize;touch-action:pan-y}
+#split::-webkit-slider-thumb{appearance:none;width:1px;height:38px}
+#compare:focus-within{outline:3px solid var(--red)}
+#seam{position:absolute;left:var(--position);top:0;bottom:0;width:2px;background:white;box-shadow:0 0 4px #0005}
+#seam:before{position:absolute;content:"↔";left:0;top:50%;transform:translate(-50%,-50%);width:38px;line-height:38px;text-align:center;background:white;border-radius:50%}
+.mark{position:absolute;top:14px;left:14px;color:white;background:#152320bc;font-size:14px;padding:3px 12px}.right{left:auto;right:14px}
+.two{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(298px,.92fr);gap:3vw;align-items:center}
+.notes h3{font-size:25px;margin-top:12px}.notes p{font-size:15px}.controls button{border-color:var(--line);font-size:14px}
+.resources{display:grid;grid-template-columns:1fr 1fr;gap:4vw}.resources h3{font-size:25px}
+.resources p{font-size:15px;color:#454943}
+[hidden]{display:none!important}
+@media(max-width:870px){body{padding:0 1.4vw}.main,.two,.resources{grid-template-columns:1fr}.screen{height:76vw;max-height:600px}
+nav{gap:8px 18px}.heading{margin:19px 0 12px}.modes{gap:4px}.modes button{font-size:14px;padding:5px 9px}.models{width:100%}.models button{flex:1}.copy{padding:19px 22px}.copy p,.copy .info{margin-top:10px}
+h1 small{display:block;font-size:.53em;margin-top:8px}html{font-size:15px}.cap,.hint{font-size:13px}.over{font-size:12px}
+section+section{margin-top:23px;padding-top:24px}.resources{gap:12px}.mark{font-size:12px;top:7px;left:6px}.right{left:auto;right:6px}}
+</style></head>
+<body><header><b>NaRoof　/　唐式殿堂</b><nav><a href="唐式榫卯与转角.html">1.3 榫卯三维拆看 ↗</a><a href="唐式殿堂图册.html">整殿图册</a><a href="唐式檐角精修.html">檐角研究</a><a href="唐式殿堂使用说明.md">取值依据</a><a href="../assets/otls/NaTang.hda">独立节点 ↗</a></nav></header>
+<main><section><div class="heading"><div><p>NaTang　/　1.2　　 细部研究 · 历史对照</p><h1>木作细部　<small>从一只栌斗到一架月梁</small></h1></div>
+<div class="models" role="group" aria-label="切换殿型"><button data-model="nan">南禅寺型</button><button data-model="fo">佛光寺型</button></div></div>
+<nav id="modes" class="modes" aria-label="切换构件"></nav>
+<figure><div class="main"><div class="screen"><img id="part" alt="柱头拆件"><span class="count" id="count"></span><a id="open" target="_blank" rel="noopener" aria-label="打开当前原图"></a></div>
+<figcaption class="copy" aria-live="polite"><div id="over" class="over"></div><h2 id="name"></h2><p id="what"></p><p id="note"></p><div id="how" class="info"></div><a id="hip"></a></figcaption></div>
+<div class="cap"><span>Houdini 实模　/　Blender Cycles 布光和木纹　·　各图独立取景</span><a id="full" target="_blank" rel="noopener">查看 2560 像素原图 ↗</a></div></figure></section>
+<section id="compareSection"><div class="over">02　/　前后对照</div><h2 id="pairTitle"></h2>
+<div class="scale"><div class="modes"><button data-mode="arm">栱端近看</button><button data-mode="">柱头整体</button></div><span class="hint">拖动分界线，或用左右方向键。殿型随上方切换。</span></div>
+<div class="two"><figure><div id="compare"><img id="after" alt="新版 1.2"><img id="before" alt="原版 1.1"><span class="mark" id="oldTag">1.1　原版</span><span class="mark right" id="newTag">1.2　精修</span><span id="seam"></span>
+<input type="range" id="split" min="0" max="100" value="42" aria-label="旧版所占百分比"></div>
+<div class="cap"><a id="old" target="_blank" rel="noopener">看 1.1 原图 ↗</a><a id="fresh" target="_blank" rel="noopener">看 1.2 原图 ↗</a></div></figure>
+<div class="notes"><h3 id="tip"></h3><p id="description"></p>
+<div class="controls"><button data-value="100">看原版</button> <button data-value="50">对半看</button> <button data-value="0">看精修版</button></div>
+<p>两图取自同一殿型的外檐铺作。相机和木纹算法相同，单件边界变化会带来局部明暗差异。</p></div></div></section>
+<section><div class="over">03　/　研究笔记</div><div class="resources">
+<div><h3>可核对的尺寸</h3><p>南禅寺的五瓣、内凹量和两种梁的截面见<a href="https://www.3d-wonders.com/wp-content/uploads/2020/02/%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E4%BF%AE%E5%A4%8D_%E7%A5%81%E8%8B%B1%E6%B6%9B.pdf#page=8">《南禅寺大殿修复》第 68、69 页</a>。另以<a href="https://m.thepaper.cn/newsDetail_forward_18883877">材分测绘研究</a>对照单材、足材及斗耳的高低。图册里一分对应南禅寺型的 16.5 毫米或佛光寺型的 21 毫米。</p></div>
+<div><h3>构造推定的范围</h3><p>佛光寺的月梁对读了<a href="https://m.thepaper.cn/baijiahao_13478440">梁思成的调查</a>和<a href="https://www.kaah.or.kr/download/mailing/kaah_seminar_presentation1_1.pdf#page=16">实拍与铺作剖面</a>。各瓣长度、局部削肩、斜槽去薄边和磨棱尺寸保留设计推定。局部开卯用于研究形体，未复刻全部暗榫。</p></div>
+</div></section></main>
+<footer><span>NaTang　/　Houdini 22</span><nav><a href="index.html">中式古建总览 ↗</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id), file=id=>'images/tang/wood/'+id+'.webp';
+const types={nan:['南禅寺','Nanchan'],fo:['佛光寺','Foguang']};
+const parts=[
+['apart','拆看第一跳','三件木料怎样咬合','从下往上看，栌斗坐在柱顶，横向的泥道栱上面开口，伸向檐外的华栱从底面开口。两处缺口在槽内相接。','两根栱在相交处各让出 7.5 分。前后出挑的华栱宽 11 分，横向泥道栱宽 10 分。','此处按两根宽 10 分的木料布置。切换殿型后，栌斗开口随上方木件的厚度重算。','栌斗和第一跳 · 可拆看',21],
+['join','装配','合拢后的栱和斗','斗耳是斗口两侧凸起的木料，竖直内壁夹住上方木件。上口略收棱，槽底维持水平。','华栱用足材。栱端接小斗的地方从上面削低，留下承托面。','在外挑的方向看两层木料的咬合。斜向延伸的角栱另在角柱处理。','栌斗和第一跳 · 可拆看',0],
+['jointlow','仰看','从下面看卷杀','看两根栱的下缘从中间平段转向端头。相交处在斗内，端部曲线留在外面。','五个浅凹面在侧光下会分出几条很细的明暗交界。','下缘圆缓相接，端头保留一小段竖直木面。','栌斗和第一跳 · 可拆看',0],
+['roll','栱端','从栱底追到栱头','卷杀是把木件端部逐段削收。图中为横向泥道栱的一端。','默认将五个砍削面的弦线各向内退约 3 毫米。分瓣长度是模型取值。','轮廓参考外檐照片与剖面，采用圆转缓收。下缘坡度随栱高和出挑长度变化。','栌斗和第一跳 · 可拆看',21],
+['block','柱头栌斗','十字口与四个斗耳','转到上方看两条不同方向的槽。下部斜收，上部留平，槽壁和底座共用一圈边线。','斗宽、深、高分别为 29、26、18 分。自下而上斜收 7 分、平段 4 分、斗耳 7 分。','普通柱头按宽 32、深 30、高 20 分建模。两条槽均按对应的构件宽度加总余量。','柱头栌斗 · 十字口'],
+['mitre','角柱栌斗','斜向构件怎样通过','角柱比普通柱头多一个斜向。正侧两道槽和斜槽相交，角华栱从这里穿过。','按角华栱厚度清理斜向位置。切割后尖薄的余料按模型阈值去除。','此处斗面取 32 分见方。正侧和斜向宽度分别求解，过窄木尖不保留。','角柱栌斗 · 斜槽'],
+['ling','令栱与小斗','沿檐口看上下关系','从下方的交互斗向上看，耍头与令栱交叠，两端的小斗留通槽，上托替木。','最下面的小斗中心保留与斗耳同高的凸起。上方对应让出空间，暗处接头作简化。','外檐这一组留十字口，令栱和耍头相交处各有让位。','令栱与承托 · 可拆看',13],
+['end','梁头','明栿怎样收肩','明栿是能从室内看到的梁。沿梁身往两端看，梁背渐低，两侧收窄，底面在梁头留出一段平面。','大梁中段截面按高 42、厚 32 厘米设置。梁头局部退让量是生成器的设计取值。','四椽明栿中段高度按 60 厘米控制。肩部各段的长度和收窄幅度属于建模推定。','四椽明栿 · 梁头'],
+['beam','四椽明栿','看一整根梁的收分','改变进深后，端头的处理长度由梁高与净跨一起决定，中间保留一段完整截面。','大梁跨过无内柱的殿内。缩短进深时限制收肩长度。','大梁架在内圈柱之间，和外圈的短乳栿分开生成。','四椽明栿 · 梁头'],
+['ridge','平梁','梁架上部的短梁','平梁在两根叉手下方。两端向下收肩，梁背中部留平。','中段截面取高 35、厚 25 厘米，和下方大梁分开定标。','截面取高 18、厚 16 分，是上架建模用值。','平梁 · 梁头']
+];
+let kind='nan',mode='arm';
+function state(attr,value){document.querySelectorAll('[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===value))}
+function split(value){
+ const p=Number(value);$('split').value=p;$('compare').style.setProperty('--position',p+'%');
+ $('oldTag').hidden=p<25;$('newTag').hidden=p>75;$('seam').hidden=p===0||p===100;state('value',String(p));
+}
+function comparison(id){
+ mode=id;state('mode',id);
+ $('old').href=file(kind+'old'+mode);if($('before').getAttribute('src')!==file(kind+'old'+mode))$('before').src=file(kind+'old'+mode);
+ $('fresh').href=file(kind+'new'+mode);if($('after').getAttribute('src')!==file(kind+'new'+mode))$('after').src=file(kind+'new'+mode);
+ $('compare').style.aspectRatio=mode?'1.57':'1.67';
+ $('pairTitle').textContent=types[kind][0]+'型 · '+(mode?'栱头下缘':'外檐铺作');
+ $('tip').textContent=mode?'看栱头下面的光影':'看小斗两侧的槽口';
+ $('description').textContent=mode?(kind==='nan'?'旧版下缘的折线突兀。新版的五个浅凹面沿栱底逐渐转平。':'新版把栱头的急折修成渐变的圆弧，保留端面和下面的收棱。'):'旧版每只斗都叠放四块木料。新版按上方木件走向留出一字槽或十字槽，耳与斗身连为一体。';
+}
+function show(model,key){
+ const j=Math.max(0,parts.findIndex(x=>x[0]===key));
+ const [id,caption,title,description,nc,fg,where,lift]=parts[j];
+ kind=model==='fo'?'fo':'nan';
+ const [name,hip]=types[kind];
+ $('open').href=$('full').href=file(kind+id);if($('part').getAttribute('src')!==file(kind+id))$('part').src=file(kind+id);
+ $('part').alt=name+'型 · '+caption;
+ $('name').textContent=title;$('what').textContent=description;$('note').textContent=kind==='nan'?nc:fg;
+ $('how').textContent='分层输出 → 观察范围 → '+where+(lift===undefined?'':'。木作细节 → 拆看间距 '+lift+' 分。');
+ $('over').textContent='01　/　'+name+'型　·　'+caption;
+ $('count').textContent=String(j+1).padStart(2,'0')+' / '+parts.length;
+ $('hip').href='../examples/NaTang_'+hip+'.hip';$('hip').textContent='打开'+name+'样板 ↗';
+ state('part',id);state('model',kind);
+ comparison(mode);
+}
+function jump(model,key){history.replaceState(null,'','#'+model+'-'+key);show(model,key)}
+for(const [key,label] of parts){
+ const b=document.createElement('button');b.dataset.part=key;b.textContent=label;
+ b.onclick=()=>jump(kind,key);$('modes').appendChild(b)
+}
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>jump(b.dataset.model,document.querySelector('[data-part][aria-pressed=true]').dataset.part));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>comparison(b.dataset.mode));
+document.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>split(b.dataset.value));
+$('split').oninput=e=>split(e.target.value);
+function init(){const [model,key]=location.hash.slice(1).split('-');show(model,key)}
+window.addEventListener('hashchange',init);init();split(42);
+</script><footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

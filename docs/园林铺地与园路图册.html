@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>园林铺地与园路 · NaPave 01</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23974530'/%3E%3Cpath fill='none' stroke='%23fff7eb' stroke-width='2' d='M3 7 Q20 11 37 7 M5 11 Q20 15 35 11 M7 12V33H15A8 8 0 1 1 25 33H33V12'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1c373a;--cinnabar:#974530;--edge:#c7d0c6;--paper:#f6f4ee;--jade:#244448;--split:50%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(94vw,1540px);margin:auto}
+h1,h2,p{margin:0}h1,h2{font-family:"Songti SC",SimSun,serif}h1{font-size:28px;letter-spacing:.08em}
+header,.actions,footer,nav,.brand,.guide{display:flex;align-items:center;gap:12px}
+header,footer,.actions{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--edge)}
+.seal{border-radius:5px;background:var(--cinnabar);padding:5px;color:#fff7eb;line-height:0}
+small,#counter{font:12px/1.4 Consolas,monospace;letter-spacing:.13em}
+.guide,footer{font-size:13px;color:#526969;flex-wrap:wrap}a,button{font:inherit;cursor:pointer;color:inherit}
+a{text-decoration-thickness:1px;text-underline-offset:5px}button{background:none;border:0;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cd8856;outline-offset:3px}
+nav{padding:14px 0;flex-wrap:wrap;gap:6px}nav button{padding:6px 18px;border-radius:4px}
+nav button:hover{background:#e8e9e1}nav button[aria-pressed=true]{background:var(--jade);color:white}
+#counter{margin-left:auto}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,23%);border-radius:5px;overflow:hidden}
+.art{position:relative;display:grid;place-items:center;background:linear-gradient(#253e48,#91a7ad);height:clamp(400px,56vh,790px);isolation:isolate}
+.art img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#front{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.divider{position:absolute;left:var(--split);top:0;bottom:0;border-left:1px solid #fffbec;filter:drop-shadow(1px 1px 1px #28464b)}
+.divider b{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:20px;background:var(--paper);width:38px;height:38px;border-radius:50%;text-align:center}
+#slider{cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+#compare:focus-within .divider b{outline:3px solid #cd8856}
+[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#20393b;color:#f4f1e8;padding:clamp(20px,2.1vw,43px)}
+aside small{color:#cebd9c}h2{font-size:clamp(23px,2.04vw,36px);line-height:1.38;margin:17px 0;letter-spacing:.03em}aside p{font-size:15px;color:#d3deda;line-height:1.96}
+#facts{font-size:13px;margin-top:20px;padding-top:14px;border-top:1px solid #526d6c;color:#e3d2ac;width:100%}
+.actions{width:100%;margin-top:24px;font-size:14px}.actions button{font-size:18px;border:1px solid #7b9090;border-radius:50%;width:36px;height:36px;margin-left:6px}.actions button:hover{background:#506b6f}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));gap:11px;margin:17px 0 24px}
+#strip button{text-align:left;padding:4px;border:1px solid transparent;border-radius:4px;max-width:285px}
+#strip img{width:100%;aspect-ratio:2;object-fit:cover;background:#728f99;border-radius:2px;display:block}
+#strip span{display:block;padding:5px 5px 0;font-size:14px}
+#strip button[aria-current=true]{border-color:var(--cinnabar);color:var(--cinnabar);background:#fffaf1}
+footer{padding:14px 0 26px;border-top:1px solid var(--edge)}
+@media(max-width:850px){
+header{padding:12px 0}.guide{display:none}nav button{padding:5px 10px}section{display:block}.art{height:auto;aspect-ratio:1.49}aside{padding:16px 23px}h2{margin:5px 0}aside p{line-height:1.65}#facts,.actions{margin-top:10px}#facts{padding-top:8px}#strip{gap:4px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#counter{display:none}
+}
+#compare{position:absolute;inset:0}#scene{font:13px/1.55 Consolas,"Microsoft YaHei UI",monospace;color:#faf4ea;margin-top:12px;word-break:break-all}
+#strip button:hover{border-color:#beaa93}
+#slider{touch-action:pan-y}
+@media(max-width:850px){.guide{display:flex}.guide span{display:none}.art{aspect-ratio:1.22}header h1{font-size:21px}.brand{gap:7px}.guide{font-size:12px}.seal{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span class="seal"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="3"/><path d="M20 17Q12 11 20 5Q28 11 20 17ZM20 23Q12 29 20 35Q28 29 20 23ZM17 20Q11 12 5 20Q11 28 17 20ZM23 20Q29 12 35 20Q29 28 23 20ZM10 10L17 17M23 23L30 30M10 30L17 23M23 17L30 10"/></svg></span>
+<div><h1>园林铺地与园路</h1><small>NAPAVE　/　01</small></div></div>
+<div class="guide"><a href="index.html">工程总览</a><a href="园林铺地与园路使用说明.md">使用说明 ↗</a></div>
+</header>
+<nav id="nav" aria-label="分类"></nav>
+<section>
+<div class="art"><img id="hero" alt="">
+<div id="compare" hidden><img id="front" alt="未放拼花的冰裂纹" src="images/paving/plain.webp"><div class="divider"><b>↔</b></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="拖动对比铺地前后效果"></div>
+</div>
+<aside aria-live="polite"><small id="label"></small><h2 id="title"></h2><p id="note"></p><div id="facts"></div><a id="scene">打开对应工程 ↗</a>
+<div class="actions"><a id="zoom" target="_blank" rel="noopener">查看原图 ↗</a><span><button id="previous" aria-label="前一张">←</button><button id="next" aria-label="后一张">→</button></span></div>
+</aside>
+</section>
+<div id="strip" aria-label="切换图片"></div>
+<footer><span>左右方向键换图。Houdini 实模，Cycles 布光渲染。</span><a href="院墙与园林门洞图册.html">院墙与门洞 ↗</a><a href="中式游廊图册.html">中式游廊 ↗</a><a href="多层楼阁图册.html">多层楼阁 ↗</a><a href="门窗与墙体图册.html">门窗与墙体 ↗</a><a href="石阶与须弥座图册.html">石阶与须弥座 ↗</a><a href="汉白玉栏杆图册.html">汉白玉栏杆 ↗</a><a href="石桥图册.html">石桥 ↗</a><a href="屋顶图册.html">亭榭与屋顶 ↗</a></footer>
+</main>
+<script>
+const groups=[
+ [
+  "六个示例",
+  "PAVING",
+  [
+   [
+    "lotus",
+    "莲瓣团花",
+    "石块从花心向外排成八瓣，青色叶片衬着浅色花瓣。花盘外用扇形石块接到方形边界，四周衔接冰裂纹和回纹围边。",
+    "6.28 × 4.68 米 · 团花直径 3.18 米"
+   ],
+   [
+    "stone",
+    "青石板错缝",
+    "长条青石顺长边铺开，接缝每排错开三分之一块。两侧用深色条石和浅色细线压边。",
+    "7.82 × 3.813 米 · 53 块主铺条石"
+   ],
+   [
+    "brick",
+    "金砖方铺",
+    "正中保留整块方砖，裁砖的余量平分给相对的两边。这里用黑白配色，方便观察外圈回纹在角上怎样收住。",
+    "6.80 × 4.85 米 · 方砖目标边长 61.4 厘米"
+   ],
+   [
+    "pebble",
+    "梅花卵石地",
+    "五片赤陶色花瓣之间嵌浅色花叶。外面的卵石有不同的轮廓、高度和色泽，近看能看到缝底。",
+    "4.21 × 3.71 米 · 548 颗散铺卵石"
+   ],
+   [
+    "path",
+    "三弯园路",
+    "用五个引导点排出三处转弯和三枚团花。改动折线后，围边沿曲线续接，拼花根据新的路长重新排布。",
+    "沿中线约 18.33 米 · 路宽 2.16 米"
+   ],
+   [
+    "court",
+    "六角亭合院",
+    "青石甬路穿过两道月洞门，石阶落在中轴上。亭子两侧各留一幅莲瓣团花，墙脚一圈是双线压边。",
+    "庭院墙心 13.28 × 11.72 米 · 三个独立物体"
+   ]
+  ]
+ ],
+ [
+  "拼花与卵石",
+  "INLAYS",
+  [
+   [
+    "over",
+    "从上面看团花",
+    "花盘的圆心对准庭地中心。门前想留素面，可以关掉团花，保留同样的回纹围边。",
+    "莲瓣 8 片 · 四角收成方形"
+   ],
+   [
+    "petals",
+    "花瓣与叶片",
+    "浅色石块勾出莲瓣，中央嵌入暖色花脉。「莲瓣数量」能从五瓣调到十二瓣，花叶一起重新排布。",
+    "标准档 · 花盘及四角共 1,793 件"
+   ],
+   [
+    "vein",
+    "花脉近景",
+    "花瓣从根部向外逐渐变宽，再向瓣尖收束。这个角度可以看到小石块的弧面和相邻石块间的落差。",
+    "莲瓣团花 · 低角度近看"
+   ],
+   [
+    "plum",
+    "五瓣梅花",
+    "梅花的瓣端更宽，内部铺赤陶色小石。旋转拼花时，花朵转动，外方框仍然对齐场地。",
+    "直径 2.31 米 · 精雕档"
+   ],
+   [
+    "grain",
+    "散铺卵石",
+    "改变「卵石直径」可以调整疏密。随机种子改变每块石头的轮廓和色泽，围边的位置不动。",
+    "卵石目标直径 10.9 厘米"
+   ],
+   [
+    "plain",
+    "装入团花前后",
+    "拖动分界线查看两种铺法。左侧用冰裂纹铺满内场，右侧保留中心拼花。关掉拼花时，整片石板重新排布。",
+    "左侧素铺 · 右侧莲瓣团花"
+   ]
+  ]
+ ],
+ [
+  "铺法与围边",
+  "BORDERS",
+  [
+   [
+    "fret",
+    "回纹嵌边",
+    "深浅两色石条转折相接。每一段按可用长度调整重复次数，两条深色边带压住纹样。",
+    "主工程 · 围边宽 30.7 厘米"
+   ],
+   [
+    "corner",
+    "方砖收角",
+    "场地不是整块方砖的整数倍时，两侧分担余量。四角先铺长边，短边收在长边之间。",
+    "金砖方铺 · 回纹围边"
+   ],
+   [
+    "bond",
+    "条石接缝",
+    "从侧面看，青石板顶边有窄倒角，缝底是统一的垫层。可以改成对缝或二分之一错缝。",
+    "青石板 · 倒圆 4.2 毫米"
+   ],
+   [
+    "bend",
+    "双弯青石路",
+    "不接引导线也能做弯路。打开主工程，切换到「弯曲园路」，关闭拼花并选青石板错缝，调整摆幅和转弯半径。图中参数见使用说明。",
+    "中线约 13.59 米 · 路宽 2.54 米"
+   ]
+  ]
+ ],
+ [
+  "园路与行走面",
+  "PATHS",
+  [
+   [
+    "turn",
+    "弯中的圆花盘",
+    "花盘保持正圆，外面的扇形石块顺着路面转向。内外圈行程不同，靠近内侧的条石会缩短。",
+    "半径 2.47 米 · 拼花直径 1.45 米"
+   ],
+   [
+    "trace",
+    "自定路线俯视",
+    "在工程里进入 NaPave，移动 Guide 上的点。改变折线后，路面在拐点两侧留出距离，用相切的圆弧过渡。",
+    "5 个输入点 · 3 处圆弧 · 3 枚七瓣团花"
+   ],
+   [
+    "walk",
+    "园路行走面对比",
+    "拖动分界线。左边只保留平整的行走面，右边是有灰缝和起伏的铺地。行走面供引擎碰撞测试使用。",
+    "左侧 60 面 · 右侧 68,248 面"
+   ],
+   [
+    "plan",
+    "合院铺地展开",
+    "隐藏围墙和亭子后，可以看见连续铺到亭座下的甬路。两端通过门脚时收窄，院内两边留出团花。",
+    "铺地约 148.96 平方米 · 含两端门外段"
+   ],
+   [
+    "court_walk",
+    "合院行走面对比",
+    "左边是五个相接的四边形，右边是同位置的全部铺地。门口和院内共用顶点，墙、亭座和石阶要另外设置碰撞。",
+    "左侧 12 个顶点 · 右侧 68,196 面"
+   ]
+  ]
+ ],
+ [
+  "走进合院",
+  "COURTYARD",
+  [
+   [
+    "framed",
+    "从门外看石阶",
+    "从前门沿着中轴看，青石路接到亭子的三级石阶，对面还能看到第二道月洞门。这个镜头只用三个工程物体组合。",
+    "门脚净宽约 1.444 米 · 门下路宽约 1.394 米"
+   ],
+   [
+    "entry",
+    "门脚收边",
+    "路面穿过门脚时两侧各留 2.5 厘米，向院内接到更宽的中轴甬路。修改居中的月洞门宽度，再看门下铺地随之调整。",
+    "门外延伸 2.02 米 · 中轴宽 2.36 米"
+   ],
+   [
+    "landing",
+    "甬路接亭阶",
+    "近看三层踏步、垂带石与青石路的交界。台阶属于六角亭，调铺法不会改变踏步数量。",
+    "门内视角 · 三级石阶"
+   ],
+   [
+    "inside",
+    "亭边望漏窗",
+    "站在亭侧看冰裂纹与团花。调整「亭座预留宽」可以把花盘向两侧移，给不同尺寸的台基留出位置。",
+    "亭座预留宽 6.52 米 · 单枚直径 2.49 米"
+   ],
+   [
+    "above",
+    "合院俯视",
+    "从高处看两枚团花与亭座之间的距离。示例把墙、亭、地面分开控制，修改院墙长宽会联动铺地。",
+    "两处拼花 · 两道月洞门 · 六角攒尖顶"
+   ]
+  ]
+ ]
+];
+const $=id=>document.getElementById(id),src=id=>'images/paving/'+id+'.webp';
+let group=0,index=0;
+function show(g,i){
+ group=(g+groups.length)%groups.length;
+ const [tab,tag,items]=groups[group];
+ index=(i+items.length)%items.length;
+ const [file,title,note,stats]=items[index],compare=({plain:'over',walk:'trace',court_walk:'plan'})[file];
+ $('nav').innerHTML=groups.map(([title],k)=>'<button data-id="'+k+'" aria-pressed="'+(k===group)+'">'+title+'</button>').join('')+'<span id="counter">'+(index+1)+'　/　'+items.length+'</span>';
+ $('strip').innerHTML=items.map(([key,label],k)=>'<button data-id="'+k+'" aria-current="'+(k===index)+'"><img alt="" src="'+src(key)+'"><span>'+label+'</span></button>').join('');
+ $('hero').src=src(compare||file);
+ if(compare){
+    $('front').src=src(file);
+    $('front').alt=file==='plain'?'未放拼花的冰裂纹':'简化行走面';
+    $('slider').setAttribute('aria-label',title+'，向右拖动显示'+$('front').alt);
+    $('slider').value=50;
+    document.documentElement.style.setProperty('--split','50%');
+ }
+ $('hero').alt=title;
+ $('label').textContent=tag+'　/　'+String(index+1).padStart(2,'0');
+ $('title').textContent=title;
+ $('note').textContent=note;
+ $('facts').textContent=stats;
+ const scene=({"lotus":"","over":"","petals":"","vein":"","fret":"","plain":"","stone":"_Stone","bond":"_Stone","brick":"_Brick","corner":"_Brick","pebble":"_Pebble","plum":"_Pebble","grain":"_Pebble","path":"_Path","turn":"_Path","trace":"_Path","walk":"_Path","bend":"","court":"_Court","plan":"_Court","above":"_Court","framed":"_Court","inside":"_Court","landing":"_Court","court_walk":"_Court","entry":"_Court"})[file];
+ $('scene').href='../examples/NaPave'+scene+'.hip';
+ $('scene').textContent='工程　NaPave'+scene+'.hip ↗';
+ $('zoom').href=src(file);
+ $('zoom').textContent=compare?'左侧原图 ↗':'查看原图 ↗';
+ $('compare').hidden=!compare;
+ if(typeof history!=='undefined' && location.hash!=='#'+file) {
+    try {history.replaceState(null,'','#'+file)} catch(e) {}
+ }
+}
+$('slider').oninput=()=>document.documentElement.style.setProperty('--split',$('slider').value+'%');
+for(const id of ['nav','strip'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=Number(b.dataset.id);if(id==='nav')show(k,0);else show(group,k)};
+$('previous').onclick=()=>show(group,index-1);
+$('next').onclick=()=>show(group,index+1);
+document.addEventListener('keydown',e=>{if(e.target===$('slider'))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(group,index+(e.key==='ArrowLeft'?-1:1))}});
+function openView(){
+ const key=location.hash.slice(1);
+ for(let i=0;i<groups.length;i++){const j=groups[i][2].findIndex(item=>item[0]===key);if(j>=0){show(i,j);return}}
+ show(0,0);
+}
+window.addEventListener('hashchange',openView);
+openView();
+</script>
+<footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body>
+</html>

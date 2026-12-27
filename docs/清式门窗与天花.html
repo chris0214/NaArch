@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清式门窗与天花 · NaRoof 构件图册</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#f5f2e9;color:#18372f;font:15px/1.78 "Microsoft YaHei UI","PingFang SC",sans-serif;margin:0}
+main{max-width:1380px;margin:auto;padding:0 4%}a{color:#873522;text-underline-offset:.31em}a:hover{color:#b74623}
+header,footer,.line,.pager,.ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:14px}header{border-bottom:1px solid #c9cabc;letter-spacing:.06em}
+h1,h2,h3{font-family:SimSun,"Songti SC",serif;margin:0;font-weight:600;line-height:1.28}
+h1{font-size:clamp(32px,3.6vw,54px);letter-spacing:.05em}h2{font-size:29px}h3{font-size:22px}
+p{margin:0}nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.button,button{color:#173b32;background:transparent;border:1px solid #bfbeae;border-radius:3px;padding:6px 12px;font:inherit;cursor:pointer;text-decoration:none}
+.button,button[aria-pressed=true]{color:white;background:#1b4139;border-color:#1b4139}.button:hover,button:hover{background:#315c51;color:white}
+.line{padding:30px 0 22px}.art{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:24px}
+.stage{background:#11161e;display:flex;min-height:380px;height:min(58vh,580px);align-items:center;justify-content:center;position:relative}
+.stage img{width:100%;height:100%;object-fit:contain}.badge{position:absolute;top:14px;left:14px;font:14px/1.55 "Microsoft YaHei UI",sans-serif;background:#101c1fd9;color:#f7e5bd;letter-spacing:.08em;padding:5px 11px}
+small,.fine{color:#546258;font-size:14px}.t{font-size:13px;color:#963923;letter-spacing:.13em;margin:0 0 8px}.controls{border-top:2px solid #24483b;padding-top:15px}
+.controls>div+div:not(.pager){margin-top:10px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pair button{font-size:14px;padding:7px 5px}#count{font-variant-numeric:tabular-nums}.pager{margin-top:22px;gap:7px}.pager button{padding:3px 14px}
+.caption{padding:16px 0 22px;display:grid;grid-template-columns:max-content 1fr;gap:22px;color:#44524a}.caption h3{color:#1b3a32}
+section{border-top:1px solid #bdc3b4;padding:26px 0}.calc,.compare{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+label{display:block;margin:10px 0}output{float:right;font-variant-numeric:tabular-nums}input{display:block;width:100%;accent-color:#93432e;margin:9px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:15px 0;gap:8px;border-top:1px solid #c4c7ba;padding-top:12px}
+dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;font-weight:bold}#msg{color:#863822}
+svg,.compare img{width:100%;display:block;margin:10px 0;aspect-ratio:752/518;object-fit:contain;background:#141922}
+footer{border-top:1px solid #bdc3b4;padding-bottom:36px}#reset{font-size:13px;margin:10px 0}
+@media(max-width:840px){main{padding:0 5%}.art,.calc,.compare{grid-template-columns:1fr;gap:16px}.stage{min-height:0;height:61vw}.caption{display:block;padding:14px 0 4px}.caption h3{margin:0 0 7px}.controls{margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls>div+div:not(.pager){margin-top:0}.pair{grid-template-columns:1fr}.pager{margin:0;grid-column:1 / -1}.badge{font-size:11px;top:6px;left:6px}.line{padding:20px 0}nav{gap:14px}.ctrl{gap:8px}h2{font-size:25px}}
+</style></head>
+<body><main><header><strong>NaRoof　/　清式小木作</strong><nav><a href="index.html">工程总览</a><a href="乾清门图册.html">乾清门 05</a></nav></header>
+<div class="line"><div><div class="t">构件图册　/　01 — 13</div><h1>清式门窗与天花</h1></div>
+<nav><a href="清式门窗与天花使用说明.md">用法与依据</a><a href="../assets/otls/NaQingFit.hda">独立节点</a><a class="button" href="../examples/NaQingFit.hip">三间示例 ↗</a></nav></div>
+<div class="art"><div><a class="stage" id="zoom" href="images/qianqing/fit.webp"><img id="plate" alt="三间一门"><noscript><img src="images/qianqing/fit.webp" alt="三间一门"></noscript><span id="origin" class="badge"></span></a>
+<div class="caption" aria-live="polite"><h3 id="name"></h3><p id="caption"></p></div></div>
+<div class="controls" id="modes"><div><div class="t">通用组合</div><div class="pair"><button data-key="fit">三间一门</button><button data-key="fitfive">五间三门</button><button data-key="fitopen">开启看轴</button></div></div>
+<div><div class="t">实榻门与五金</div><div class="pair"><button data-key="doors">实榻门</button><button data-key="pull">门钹与拉环</button><button data-key="cap">门簪与包角</button><button data-key="backdoor">背面穿带</button><button data-key="bolts">合门落闩</button></div></div>
+<div><div class="t">窗与槛墙</div><div class="pair"><button data-key="sash">三扇槛窗</button><button data-key="fret">窗棂与槛墙</button></div></div>
+<div><div class="t">井口天花</div><div class="pair"><button data-key="coffers">井口仰视</button><button data-key="lotus">板心团花</button><button data-key="cofferback">翻看天花</button></div></div>
+<div class="pager"><button id="prev" aria-label="上一张">←</button><small id="count"></small><button id="next" aria-label="下一张">→</button></div></div></div>
+<section class="calc"><div><div class="t">明间　/　单间有门槛</div><h2>净尺寸试算</h2>
+<label for="bay">柱心距离<output id="bayOut"></output><input type="range" id="bay" value="5.65" min="4.25" max="7.5" step="0.01"></label>
+<label for="post">柱径<output id="postOut"></output><input type="range" id="post" value="0.418" min="0.32" max="0.54" step="0.001"></label>
+<label for="high">枋下净高<output id="highOut"></output><input type="range" id="high" value="4.12" min="3.55" max="5.45" step="0.01"></label>
+<label for="ratio">净门宽占柱距<output id="ratioOut"></output><input type="range" id="ratio" value="0.405" min="0.34" max="0.56" step="0.001"></label>
+<button id="reset">恢复三间示例尺寸</button></div>
+<div><p>清式槛框的几处尺寸随柱径改变。门太宽时先给两边余塞板留出位置。数值按通用节点计算，图册展示固定参数的渲染。</p>
+<dl><dt>门洞净宽</dt><dd id="opening"></dd><dt>净高（量至槛顶）</dt><dd id="inner"></dd><dt>每侧余塞板宽</dt><dd id="fill"></dd><dt>下槛高</dt><dd id="sill"></dd><dt>上槛高</dt><dd id="head"></dd><dt>抱框宽</dt><dd id="liner"></dd><dt>门簪直径</dt><dd id="pin"></dd></dl><p id="msg" aria-live="polite"></p></div></section>
+<section><div class="t">形制参考　/　槛窗</div><h2>中扇宽，两侧窄</h2><div class="compare"><div>
+<a href="images/qianqing/doors.webp"><img src="images/qianqing/doors.webp" alt="实模门扇"></a>
+<p class="fine"><a href="https://commons.wikimedia.org/wiki/File:20200110_Gate_of_Heavenly_Purity-1.jpg">参考原照 ↗ · Balon Greyjoy / CC0</a>　观察分扇、窗格和描金边线。</p></div>
+<div><a href="images/qianqing/sash.webp"><img src="images/qianqing/sash.webp" alt="独立抽出的乾清门梢间窗格"></a><p class="fine">样板的梢间槛窗　/　窗格依每扇净宽重排，保留三扇比例。照片只作形制参照，格数和材料可调。</p></div></div></section>
+<footer><p class="fine">Houdini 22 输出精细网格，Blender Cycles 布光。点图放大原图。</p><nav><a href="../examples/NaRoof_Qianqing.hip">整楼样板</a></nav></footer>
+</main><script>
+const rows=[["fit","三间一门","独立节点","明间柱距 5.65 米，两侧各取 0.85 倍。正中一堂门，两旁各三扇窗。画面中的四根定位柱可以关闭。"],["fitfive","五间三门","独立节点","中间三间开门，左右两梢间改作四扇等分的槛窗。每扇门七列七排乌铁钉，向里开 32°。"],["fitopen","开启看轴","独立节点","把装配范围切到单间实榻门。开门 62°，只留五列五排乌铁钉。两边门枕在原处，木扇和环一起转。"],["doors","实榻门","样板 · 明间","合门看正面。实榻门用厚木板拼扇，门上四枚八角门簪。两边余塞板填满门框和柱边抱框之间的净空。"],["pull","门钹与拉环","样板 · 明间","环后凸起的圆盘叫门钹。素面圆盘外圈做十二片浅瓣，门环悬在两排门钉之间。没有采用兽面铺首。"],["cap","门簪与包角","样板 · 明间","门簪向后穿过横槛。门扇上下角包金属片，周边设起线和小铆钉。看主钉、细钉和包角的尺寸差别。"],["backdoor","背面穿带","样板 · 明间","横向穿带把竖拼木板连起来。上端能看到连楹，下端两块门枕接住木轴。开门后插闩随左扇退开。"],["bolts","合门落闩","样板 · 明间","插闩穿过两侧闩鼻，横跨门缝。取消「合门时落闩」可以查看闭门、未上闩的状态。"],["sash","三扇槛窗","样板 · 梢间","上部中扇宽、两侧窄，窗下依次是风槛、榻板与青砖槛墙。窗心在每扇的实际净空内单独排格。"],["fret","窗棂与槛墙","样板 · 梢间","近看竖棂起线和横棂端头。格心外围细木条是仔边。下方砖缝隔皮错开，窗台比墙面略突出。"],["coffers","井口仰视","样板 · 明间","仰视一个梁间。横向十二格、纵向十四格，合计 168 格。分格由净跨推算，改变柱距、进深或目标间距就会重排。"],["lotus","板心团花","样板 · 明间","精细档用薄色片叠出角花、青绿边带和八瓣团花。此处为自绘配色和图案，可以切回素木或仅留金线。"],["cofferback","翻看天花","样板 · 明间","抬到天花背面，能看见每隔两格架起的一道半圆帽儿梁。下方通支条、连支条和短支条接成网，板心分块搭边。"]],get=id=>document.getElementById(id);
+let current=0;
+const buttons=Array.from(document.querySelectorAll('[data-key]'));
+function show(i,historyUpdate=true){
+ current=(i+rows.length)%rows.length;
+ const [key,title,source,detail]=rows[current],url='images/qianqing/'+key+'.webp';
+ get('zoom').href=get('plate').src=url;get('name').textContent=get('plate').alt=title;get('origin').textContent=source;
+ get('count').textContent=String(current+1).padStart(2,'0')+' / '+rows.length;
+ get('caption').textContent=detail;
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===current)));
+ if(historyUpdate)history.replaceState(null,'','#'+key);
+}
+function start(){show(Math.max(0,rows.findIndex(row=>row[0]===location.hash.slice(1))),false)}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+get('prev').onclick=()=>show(current-1);get('next').onclick=()=>show(current+1);
+addEventListener('hashchange',start);start();
+const inputs=['bay','post','high','ratio'],m=x=>x.toFixed(3)+' 米';
+function update(){
+ const [w,d,h,r]=inputs.map(id=>get(id).valueAsNumber);
+ inputs.forEach(id=>get(id+'Out').textContent=id==='ratio'?(100*r).toFixed(1)+' %':m(get(id).valueAsNumber));
+ const wide=Math.min(w*r,w-4.58*d);
+ const vals={opening:wide,inner:h-2.52*d,fill:(w-3.72*d-wide)/2,sill:.8*d,head:.64*d,liner:.56*d,pin:.512*d};
+ for(const [id,v] of Object.entries(vals))get(id).textContent=m(v);
+ get('msg').textContent=wide<w*r?'已收窄门洞，每边预留 0.43 倍柱径给余塞板。':'当前净门宽可按所选比例布置。';
+}
+inputs.forEach(id=>get(id).oninput=update);
+get('reset').onclick=()=>{inputs.forEach(id=>get(id).value=get(id).defaultValue);update()};update();
+</script><footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

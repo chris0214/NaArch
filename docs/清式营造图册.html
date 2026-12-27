@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清式营造 · 柱网与分层组合 | NaRoof</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{scroll-padding:22px}body{margin:0;color:#173832;background:#f5f2e9;font:15px/1.8 "Microsoft YaHei UI","PingFang SC",sans-serif}main{max-width:1400px;margin:auto;padding:0 4%}
+header,footer,.line,nav,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+header,footer{padding:18px 0;font-size:14px;letter-spacing:.06em}nav{gap:22px}
+header{border-bottom:1px solid #c9c8ba}footer,section{border-top:1px solid #cdcbbf;padding:28px 0 32px}
+h1,h2,h3{font-weight:600;font-family:"Songti SC",SimSun,serif;line-height:1.3;letter-spacing:.05em;margin:0}
+h1{font-size:clamp(31px,4vw,52px)}h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:23px}
+a{color:#8b3824;text-decoration-thickness:1px;text-underline-offset:.3em}a:hover{color:#c23e18}
+p{margin:.35em 0}.sub,.cap,small{font-size:14px;color:#53615a}.index{font-size:13px;color:#903a25;letter-spacing:.13em;margin:0 0 7px}
+.button,button,select{background:transparent;color:#173832;cursor:pointer;font:inherit;border:1px solid #bec4b6;border-radius:3px;padding:5px 13px}
+.button{display:inline-block;text-decoration:none}button:hover,.button:hover,button[aria-pressed=true],.button{background:#1b433a;color:#fffdf3;border-color:#1b433a}
+button:focus-visible,a:focus-visible{outline:3px solid #c47447;outline-offset:2px}
+.line{padding:28px 0 21px}.display{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start;padding-bottom:28px}
+#zoom{min-height:480px;height:min(61vh,670px);background:#10151e;display:flex;position:relative;align-items:center;justify-content:center}
+#zoom img{width:100%;height:100%;object-fit:contain}.tag{position:absolute;top:16px;left:16px;color:#ffe0a2;font:14px/2 Georgia,serif;letter-spacing:.1em;background:#112825d9;padding:1px 12px}
+aside{border-top:2px solid #1c463c}.tools{margin:13px 0}.tools button{padding:1px 13px}#choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#choices button{text-align:left;font-size:14px;padding:9px 10px}.caption{margin:21px 0;padding:18px 0 0;border-top:1px solid #cdcbbf}.caption p{min-height:90px;margin:9px 0 0;color:#364941}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:34px;margin-top:18px}
+#drawing{display:block;width:100%;background:#eae9df;border:1px solid #d9d7c9}
+label{margin:11px 0;display:block}input{width:100%;display:block;margin:9px 0;accent-color:#8c3723}
+select{padding:2px 12px;margin-left:10px}output{float:right;font-variant-numeric:tabular-nums}#reset{font-size:14px;margin:7px 0}
+.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid #cdcbbf;padding-top:14px;margin-top:16px}
+.numbers span{font-size:14px;display:block;color:#566158}.numbers strong{font-size:clamp(16px,1.55vw,24px);font-variant-numeric:tabular-nums}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 0}
+.tangCard{padding:20px;background:#203f39;color:#fff5db}
+.tangCard .index{color:#f8d29a}.tangCard svg{display:block;width:100%}#tang p{margin:7px 0 13px}footer{font-size:14px}
+@media(max-width:930px){.display,.layout,.compare{grid-template-columns:1fr;gap:14px}#zoom{height:65vw;min-height:0}#choices{grid-template-columns:repeat(5,1fr)}#choices button{text-align:center;padding:8px 4px}.caption{margin:14px 0 6px;padding-top:12px}.caption p{min-height:0}aside{border:0}.tools{margin:0 0 8px}nav{gap:12px}.line{padding:20px 0}}
+@media(max-width:570px){main{padding:0 5%}#choices{grid-template-columns:repeat(3,1fr)}.display{gap:10px}header,footer,.line{gap:11px}.tag{top:6px;left:6px;font-size:12px}.numbers{grid-template-columns:1fr 1fr}.tangCard{padding:13px}.caption h3{font-size:21px}#drawing{min-height:184px}#zoom.tall{height:109vw}}
+</style></head>
+<body><main>
+<header><strong>NaRoof　/　中式古建</strong><nav><a href="#scale">尺度试算</a><a href="#tang">唐式研究</a><a href="index.html">工程总览 ↗</a></nav></header>
+<div class="line"><div><div class="index">清式组合　 /　八层构件共用柱网</div><h1>从斗口到整座殿宇</h1></div>
+<nav><a href="清式营造使用说明.md">中文说明</a><a href="../assets/otls/NaQing.hda">独立节点</a><a class="button" href="../examples/NaQing.hip">打开三间示例 ↗</a></nav></div>
+<div class="display"><a href="images/qing/hall.webp" id="zoom"><img id="plate" alt="清式建筑实模"><span class="tag" id="count"></span></a>
+<aside><div class="tools"><button id="prev" aria-label="上一张">←</button><span class="sub">实模图册</span><button id="next" aria-label="下一张">→</button></div>
+<div id="choices"><button data-key="hall">三间歇山</button><button data-key="south">看正面</button><button data-key="join">檐下接合</button><button data-key="bones">拆看梁架</button><button data-key="bearing">柱上承托</button><button data-key="layers">分层装配</button><button data-key="hip">五间庑殿</button><button data-key="spire">四角攒尖</button><button data-key="wide">七间展开</button><button data-key="archive">乾清门样板</button></div>
+<div class="caption" aria-live="polite"><h3 id="label"></h3><p id="copy"></p></div>
+<div class="sub">点图放大。Houdini 网格经 Blender Cycles 重新布光。<br><a href="../examples/NaQing_Qianqing.hip">乾清门联动样板 ↗</a></div></aside></div>
+<section id="scale"><div class="index">01　/　试算清式歇山的正面排布</div><h2>改柱距，还是改斗口？</h2>
+<div class="layout"><div><p class="cap">每档指两攒斗栱的中心距离。改明间档数会多排或少排斗栱，改斗口会同时改变各层尺寸。</p>
+<label for="bays">开间数<select id="bays"><option value="3">三间</option><option value="5">五间</option><option value="7">七间</option></select></label>
+<label for="kou">斗口宽<output id="kouVal"></output><input id="kou" type="range" min="54" max="110" step="1" value="84"></label><label for="center">明间档数<output id="centerVal"></output><input id="center" type="range" min="5" max="8" step="1" value="6"></label><label for="edge">两端档数<output id="edgeVal"></output><input id="edge" type="range" min="4" max="6" step="1" value="5"></label><label for="h">枋下净高<output id="hVal"></output><input id="h" type="range" min="43" max="58" step="0.5" value="49"></label>
+<button id="reset">恢复默认</button></div>
+<div><svg viewBox="0 0 840 325" id="drawing" role="img" aria-label="檐柱和斗栱的正面排布试算"></svg>
+<div class="numbers" aria-live="polite"><div><span>柱心通面阔</span><strong id="width"></strong></div><div><span>柱下径</span><strong id="post"></strong></div><div><span>斗栱底标高</span><strong id="seat"></strong></div><div><span>正心桁中心标高</span><strong id="purlin"></strong></div><div><span>明间门洞宽</span><strong id="door"></strong></div><div><span>留槛净高</span><strong id="dd"></strong></div><div><span>一档宽</span><strong id="gap"></strong></div><div><span>全周斗栱</span><strong id="total"></strong></div></div>
+<p class="cap">只演示通用歇山的几项参数。示意图竖向放大，深度和其余设置保持默认值。上方实模渲染不随滑块变化。</p></div></div>
+</section>
+<section id="tang"><div class="index">02　/　唐式可行性研究</div><h2>佛光寺东大殿的七间怎样排？</h2>
+<div class="compare"><div class="tangCard"><div class="index">面阔分间试排　/　尺寸推算</div>
+<svg viewBox="0 0 660 230" role="img" aria-label="佛光寺东大殿七间面阔和补间铺作的示意图" id="tangAxes"></svg>
+<p>按每尺 298 毫米试算，柱心通面阔约 34.151 米，进深约 17.642 米。</p></div>
+<div><p>先用佛光寺东大殿检验大殿尺度。<a href="https://dlbs.liberal.ntu.edu.tw/en/search/search_detail.jsp?seq=558620">张荣、刘畅、臧春雨的实测研究</a>给出一种解释，中央五间各十七尺，两端梢间及进深每间十四尺八寸。图中按这一假设排柱，保留了中间五间相同的节奏。</p>
+<p><a href="https://archaeology.sxu.edu.cn/rcpy/yxsx/d82f2824206146b59e2c1c6e58d79674.htm">山西大学的现场记录</a>记作七间四进深，柱头七铺作，柱间一朵。图中深色底上的米白色竖条表示柱，金点表示补间铺作。铺作即柱头及柱间承托上部木架的斗栱组合。</p>
+<p class="cap">这里保留 298 毫米一尺的试排。<a href="唐式殿堂图册.html#fo">独立唐式生成器 NaTang ↗</a> 采用图版的 21 毫米分值，柱心通宽 34.02 米。两种推算的依据见<a href="唐式殿堂使用说明.md">取值说明</a>。</p></div></div></section>
+<footer><span>清式营造　/　NaQing 1.0</span><nav><a href="乾清门图册.html">旧版模型图册</a></nav></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), rows=[["hall","三间歇山","三间一门，黄琉璃瓦。中央六档，左右各五档，柱心通面阔 14.784 米。"],["south","看正面","同一模型从正面看。找红柱上方的柱头科，再数两柱之间的平身科。明间六档，柱间五攒。"],["join","檐下接合","额枋下是雀替与门窗，向上依次为平板枋、斗栱和檩条。板门及两侧窗共用枋下标高。"],["bones","拆看梁架","保留台明、柱网、梁架、斗栱四层。檩条与椽架用同一组进深位置和标高排布。"],["bearing","柱上承托","从转角向明间看，柱间斗栱按整档布置。上层梁架沿屋面逐层收进。"],["layers","分层装配","为展示连接关系，仅沿高度移开整组构件。由下往上为台明、柱与围护、檐下斗栱、天花、梁架、椽架、瓦面。柱和围护仍在同一高度。"],["hip","五间庑殿","青灰瓦，五间三门。两端斜脊收向正脊，端部的梁与檩也跟着内收，门扇开启 42°。"],["spire","四角攒尖","三乘三间的方形柱网，四面敞开。四坡交到中心，脊部改用中央短柱和宝顶。"],["wide","七间展开","七开间、三道门，斗口 75 毫米。柱心通面阔 33.825 米。此图用标准档检视整体节奏。"],["archive","乾清门样板","保留调查柱网与原始开间比例，门列退后，梢间窗留在前檐。用相同的八层接口测试旧样板。"]];
+const btns=Array.from(document.querySelectorAll('[data-key]'));
+let index=0;
+function show(i,record=true){
+ index=(i+rows.length)%rows.length;
+ const [k,title,caption]=rows[index];
+ $('zoom').href=$('plate').src='images/qing/'+k+'.webp';
+ $('zoom').classList.toggle('tall',k==='layers');
+ $('plate').alt=$('label').textContent=title;
+ $('copy').textContent=caption;
+ $('count').textContent=(index+1+'').padStart(2,'0')+'  /  '+rows.length;
+ btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+ if(record)history.replaceState(null,'','#'+k);
+}
+function init(){const n=rows.findIndex(([k])=>k===location.hash.slice(1));if(n>=0||!$('plate').hasAttribute('src'))show(Math.max(0,n),false)}
+btns.forEach((b,i)=>b.onclick=()=>show(i));$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+init();addEventListener('hashchange',init);
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',
+ text=(x,y,v,c='#28443c',size=17)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="middle">'+v+'</text>',
+ dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const ids=['bays','kou','center','edge','h'];
+function calc(){
+ const [n,d,c,e,h]=ids.map(id=>Number($(id).value)),u=d/1000;
+ const steps=Array.from({length:n},(_,i)=>i===0||i===n-1?e:i===Math.floor(n/2)?c:5);
+ const total=steps.reduce((a,b)=>a+b),m=total*11*u;
+ const dat={width:m,post:u*6,gap:11*u,seat:u*(9+h+6+.14/(1.66/3.3/6)),door:u*11*c*.405,dd:u*(h-6*2.52)};
+ dat.purlin=dat.seat+u*(8+.164/(1.66/3.3/6));
+ for(const [id,v] of Object.entries(dat))$(id).textContent=v.toFixed(3)+' 米';
+ $('total').textContent=(2*(total+11))+' 攒';
+ $('kouVal').textContent=d+' 毫米';$('centerVal').textContent=c+' 档';$('edgeVal').textContent=e+' 档';$('hVal').textContent=h+' 斗口';
+ const scale=760/total,post=scale*6/11,y=252-h*2.73,red='#993822',teal='#235d55',dark='#19382f';
+ let x=40,art=rect(19,252,802,12,'#8f9283')+rect(24,y-16,792,16,teal)+rect(30,y-20,780,4,dark)+rect(25,y-48,790,6,dark);
+ for(let i=0;i<=total;i++)art+=rect(x+scale*i-2,y-39,4,19,teal)+rect(x+scale*i-Math.min(8,scale*.36),y-41,Math.min(16,scale*.72),5,teal)+dot(x+scale*i,y-25,3,'#bd923d');
+ for(let i=0;i<=n;i++){
+   art+=rect(x-post*.5,y,post,252-y,red)+rect(x-post*.72,244,post*1.44,8,'#a0a298')+rect(x-post*.5,y-35,post,15,red);
+   if(i===n)break;
+   const w=steps[i]*scale,center=x+w/2;
+   if(i===Math.floor(n/2))art+=rect(center-w*.2025,y+19,w*.405,233-y,'#cbb897')+rect(center-1,y+19,2,233-y,'#958269');
+   art+=text(center,y-58,steps[i]+' 档',dark,16)+text(center,290,(steps[i]*11*u).toFixed(3),'#8c341e',17);x+=w;
+ }
+ $('drawing').innerHTML=art+text(420,316,'各间柱心距离  /  米',dark,14);
+}
+ids.forEach(id=>$(id).oninput=calc);
+$('reset').onclick=()=>{ids.forEach(id=>{if(id==='bays')$(id).selectedIndex=0;else $(id).value=$(id).defaultValue});calc()};calc();
+let q='',x=25;
+for(const width of [14.8,17,17,17,17,17,14.8]){
+ let w=width*610/114.6;
+ q+=rect(x-4,80,8,104,'#ece5ce')+dot(x+w/2,60,5.6,'#e4b964')+text(x+w/2,212,width+' 尺','#fbefd8',16);
+ x+=w;
+}
+$('tangAxes').innerHTML=q+rect(x-4,80,8,104,'#ece5ce')+rect(15,72,630,8,'#bda886')+rect(10,184,640,3,'#bda886')+text(330,26,'梢间较窄  ·  中五间等宽','#f1dbb8',18);
+</script><footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

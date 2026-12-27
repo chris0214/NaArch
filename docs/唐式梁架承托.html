@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梁架承托 · 唐式殿堂 1.5 | NaRoof</title>
+<style>
+:root{--ink:#242c2b;--paper:#f7f4ed;--mute:#61655f;--line:#d7d2c6;--red:#953d25;--song:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 2rem;max-width:1600px;color:var(--ink);background:var(--paper);font:15px/1.75 "Microsoft YaHei",sans-serif}
+header,nav,.row,footer,.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.35rem}
+header,footer{padding:1.3rem 0;border-bottom:1px solid var(--line);font-size:14px}b{letter-spacing:.07em}
+a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--song);line-height:1.32;letter-spacing:.06em}h1{font-size:clamp(34px,3.9vw,62px)}h2{font-size:clamp(26px,2.55vw,42px)}
+.head{padding:2.25rem 0 1.5rem;align-items:flex-end}.head p{max-width:43em;flex:1 1 18rem;color:var(--mute)}
+small{display:block;letter-spacing:.12em;font-size:12px;color:var(--red);margin-bottom:.55em}
+#interactive:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,27%);background:#eeebe3}
+.stage{position:relative;background:radial-gradient(ellipse at 48% 47%,#414d57,#202935);min-height:clamp(460px,62vh,690px);overflow:hidden;color:#f6efe4}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+:focus-visible{outline:3px solid #bc8650;outline-offset:1px}canvas:focus-visible{outline-offset:-4px}
+.badge,.tools{position:absolute;display:flex;align-items:center;gap:.6em;left:1rem;color:#f8eee0;font-size:13px}.badge{top:.9rem;letter-spacing:.08em;pointer-events:none}.tools{bottom:1rem}
+.tools button{color:inherit;background:#1b252dcc;border:1px solid #717d85;padding:.25rem .66rem}
+aside{padding:clamp(16px,1.65vw,28px);display:grid;gap:.85rem;align-content:center;min-width:0}
+label{font-size:13px;font-weight:bold;display:block}select,input,button{font:inherit;color:inherit;min-width:0;cursor:pointer}
+select,input{width:100%;margin:.38rem 0 0}select,button{background:var(--paper);border:1px solid #c4bdae;border-radius:3px;padding:.58em .75em}
+select{font-size:14px;font-weight:400;max-width:100%}input{accent-color:var(--red);display:block;margin:.75rem 0}output{font-weight:400;float:right;color:var(--red)}
+button:hover,button.main,.tools button:hover{color:white;background:var(--red);border-color:var(--red)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#focusNote{border-top:1px solid var(--line);padding-top:.9em;min-height:6.3em;color:#424744;font-size:14px}
+.note,figcaption,.row{color:var(--mute);font-size:14px}.note,.row{padding-top:.75em}.note a{white-space:nowrap}
+section.plates{border-top:1px solid var(--line);margin-top:3em;scroll-margin-top:1rem}
+.plates .head{gap:1em 3em}.plates .head p{max-width:36em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.25rem}.pair a{display:block;background:#333e49;overflow:hidden}
+figure img{display:block;width:100%;height:clamp(270px,29vw,445px);object-fit:contain;transition:transform .25s}
+figure a:hover img{transform:scale(1.025)}
+figcaption{padding-top:.65rem}figcaption strong{display:block;color:var(--ink);font-weight:600;font-size:16px}
+figure:only-child,figure:last-child:nth-child(odd){grid-column:1/-1}figure:last-child:nth-child(odd) img{height:clamp(300px,38vw,595px)}
+footer{margin-top:3em;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:780px){body{padding:0 4vw 1em}header nav{gap:.4em 1em}.head{padding:1.5rem 0 1rem}#interactive:not([hidden]){grid-template-columns:100%}.stage{min-height:370px;height:52vh}.pair{grid-template-columns:1fr}figure img,figure:last-child:nth-child(odd) img{height:auto;max-height:75vh}aside{gap:.55rem}#focusNote{min-height:0}section.plates{margin-top:2em}.tools{gap:.4em;left:.65rem}nav{font-size:13px}}
+@media(max-width:480px){.tools{font-size:12px;gap:.35em}.tools button{padding:.32em .52em}}@media(max-width:350px){.tools{font-size:11px;gap:.3em}.tools button{padding:.3em .37em}}
+@media(prefers-reduced-motion:reduce){figure img{transition:none}}
+</style></head>
+<body id="top"><header><b>NaRoof　/　唐式殿堂</b><nav><a href="#photos">看实渲 ↓</a><a href="唐式殿堂使用说明.md">取值与出处</a><a href="唐式梁架榫卯.html">叉手与暗楔</a><a href="唐式殿堂图册.html">整殿图册</a><a href="index.html">总览 ↗</a></nav></header>
+<main><div class="head"><div><small>NaTang　/　1.5　　木作细部</small><h1>梁架承托</h1></div><p>从檐口的一根圆槫开始。拖动间距，看榫头怎样落入相邻木料，再切到梁头和草架短柱。隐蔽接头的尺寸与做法含研究推演。</p></div>
+<div id="interactive">
+<div class="stage"><canvas id="modelView" tabindex="0" aria-label="榫卯三维模型，方向键旋转，加减键缩放，Home 键复位"></canvas>
+<div class="badge">三维拆看　/　<span id="pieceCount"></span></div><div class="tools"><button id="minus" aria-label="缩小">−</button><span id="zoomLevel">100%</span><button id="plus" aria-label="放大">＋</button><button id="extent">看全件</button><button id="under">仰看</button><button id="home">视角复位</button></div></div>
+<aside><label>查看接头<select id="assembly"><option value="0-37">南禅寺 · 挑檐槫接长</option><option value="0-36">南禅寺 · 梁头与铺作</option><option value="1-38">佛光寺 · 草架短柱</option></select></label>
+<label>单独查看<select id="member"></select></label>
+<label>拆看间距<output id="amount" for="space"></output><input id="space" type="range" min="0" max="50" step="1" value="21"></label>
+<div class="duo"><button class="main" id="closeFit">合拢</button><button id="split">分层拆开</button></div><p id="focusNote"></p>
+</aside></div>
+<p class="note" id="fallback" hidden>当前浏览器没有启用三维预览。可直接查看下方实渲，或在 Houdini 内调整拆看间距。</p>
+<div class="row"><span>拖动旋转，滚轮缩放，按住 Shift 拖动平移。上方使用简化着色。拆件运动仅用于观察。</span><nav><a href="../examples/NaTang_Nanchan.hip">南禅寺 HIP</a><a href="../examples/NaTang_Foguang.hip">佛光寺 HIP</a><a href="../assets/otls/NaTang.hda">独立节点 HDA</a></nav></div>
+<div id="photos" class="note">下图使用 Houdini 导出的实模，由 Blender Cycles 重新布光并添加木纹。点击图片看原尺寸。</div>
+<nav class="note" aria-label="图版导航"><a href="#plate-1">01　梁头与铺作</a><a href="#plate-2">02　挑檐槫接长</a><a href="#plate-3">03　草架短柱</a><a href="#plate-4">04　两类横架</a></nav>
+<section class="plates" id="plate-1"><div class="head"><div><small>01　/　南禅寺型 · 梁头与铺作</small><h2>一根梁伸出两边檐口</h2></div><p>四椽栿是跨过四段椽架的大梁。这里把向檐外挑出的第二跳华栱和梁身做成一件，底下横栱与它各开一个相向的缺口。</p></div><div class="pair"><figure id="nanthrough"><a href="images/tang/bearings/nanthrough.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanthrough.webp" alt="就位 · 从檐外看"></a><figcaption><strong>就位 · 从檐外看</strong>近处是薄而外挑的栱头，越过柱心后，梁身逐渐加厚。</figcaption></figure>
+<figure id="nantiered"><a href="images/tang/bearings/nantiered.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nantiered.webp" alt="拆开 · 梁头与横栱"></a><figcaption><strong>拆开 · 梁头与横栱</strong>前后小斗托着一根梁。最上面的交互斗从半银锭榫处移开。</figcaption></figure>
+<figure id="nanunderlap"><a href="images/tang/bearings/nanunderlap.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanunderlap.webp" alt="从下方看两个交口"></a><figcaption><strong>从下方看两个交口</strong>横栱上方与梁头下方的切口随同一个留高参数变化。</figcaption></figure>
+<figure id="nanjoined"><a href="images/tang/bearings/nanjoined.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanjoined.webp" alt="合拢后的承托面"></a><figcaption><strong>合拢后的承托面</strong>两件木料在同一高度搭接。右侧的宽截面延续到整根大梁。</figcaption></figure></div></section>
+<section class="plates" id="plate-2"><div class="head"><div><small>02　/　南禅寺型 · 檐口直段</small><h2>两根圆槫怎样接长</h2></div><p>槫就是檩，横向托住椽子的长木。两段挑檐槫的接缝安排在替木上方，榫头沿着圆弧收口。四角按相交方向斜切。</p></div><div class="pair"><figure id="nanscarph"><a href="images/tang/bearings/nanscarph.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanscarph.webp" alt="螳螂头 · 俯视"></a><figcaption><strong>螳螂头 · 俯视</strong>收窄处与外展的肩部一同开进圆材，曲面延续到端头。</figcaption></figure>
+<figure id="nankeyed"><a href="images/tang/bearings/nankeyed.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nankeyed.webp" alt="接缝与替木的相对位置"></a><figcaption><strong>接缝与替木的相对位置</strong>上下拉开露出卯口。最下面一根是替木。</figcaption></figure>
+<figure id="nanseam"><a href="images/tang/bearings/nanseam.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanseam.webp" alt="合拢 · 槫背"></a><figcaption><strong>合拢 · 槫背</strong>沿圆面可以辨认出榫头轮廓。</figcaption></figure>
+<figure id="nanroundfit"><a href="images/tang/bearings/nanroundfit.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanroundfit.webp" alt="合拢 · 整个接头"></a><figcaption><strong>合拢 · 整个接头</strong>接缝留在下部承托范围内，接头两侧的圆槫仅展示近段。</figcaption></figure></div></section>
+<section class="plates" id="plate-3"><div class="head"><div><small>03　/　佛光寺型 · 平闇以上</small><h2>草架里的短柱</h2></div><p>平闇是格状天花。上面隐蔽的木架称为草架。这里抽出其中一组，从下向上依次看草栿、驼峰、短柱、斗和上层梁。</p></div><div class="pair"><figure id="fostand"><a href="images/tang/bearings/fostand.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/fostand.webp" alt="就位 · 上下两道梁"></a><figcaption><strong>就位 · 上下两道梁</strong>上梁落在斗口，短柱坐在驼峰上。柱长随两层梁之间的净空重算。</figcaption></figure>
+<figure id="foopen"><a href="images/tang/bearings/foopen.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/foopen.webp" alt="分开 · 五件木料"></a><figcaption><strong>分开 · 五件木料</strong>上端收榫入斗底，另一端向下插进驼峰。中间保留完整柱身。</figcaption></figure>
+<figure id="foheel"><a href="images/tang/bearings/foheel.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/foheel.webp" alt="下端 · 驼峰顶面"></a><figcaption><strong>下端 · 驼峰顶面</strong>卯眼藏在水平承托面里，柱肩落在开口两旁。</figcaption></figure>
+<figure id="focap"><a href="images/tang/bearings/focap.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/focap.webp" alt="上端 · 仰看斗底"></a><figcaption><strong>上端 · 仰看斗底</strong>榫眼与上榫共用中心和截面，孔深保留配合余量。</figcaption></figure></div></section>
+<section class="plates" id="plate-4"><div class="head"><div><small>04　/　两类柱网 · 同一生成器</small><h2>从接头看到整架</h2></div><p>上排把一整榀横向梁架单独取出，省去沿面阔方向的联系构件。下排放回柱网与铺作。照片中的材料风化没有加入模型。</p></div><div class="pair"><figure id="nantruss"><a href="images/tang/bearings/nantruss.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nantruss.webp" alt="南禅寺型 · 一榀横架"></a><figcaption><strong>南禅寺型 · 一榀横架</strong>可以沿一根四椽栿从前檐看到后檐。两头下口都切进横栱。</figcaption></figure>
+<figure id="fotruss"><a href="images/tang/bearings/fotruss.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/fotruss.webp" alt="佛光寺型 · 一榀横架"></a><figcaption><strong>佛光寺型 · 一榀横架</strong>最下面露明的梁与上层草栿分开。横向联系枋和天花已隐去。</figcaption></figure>
+<figure id="nanframe"><a href="images/tang/bearings/nanframe.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/nanframe.webp" alt="三间 · 露明木构"></a><figcaption><strong>三间 · 露明木构</strong>两架主梁有四个伸出檐口的梁头。前后檐和两山的直段共有八处挑檐槫接长。</figcaption></figure>
+<figure id="foframe"><a href="images/tang/bearings/foframe.webp"><img loading="lazy" decoding="async" src="images/tang/bearings/foframe.webp" alt="七间 · 关闭内槽平闇"></a><figcaption><strong>七间 · 关闭内槽平闇</strong>查看天花之上的两级梁与多组短柱。靠近两山的架数随屋脊长度调整。</figcaption></figure></div></section>
+</main>
+<footer><span>NaTang 1.5　/　Houdini 22</span><nav><a href="唐式殿堂使用说明.md">研究说明</a><a href="#top">回到三维拆看 ↑</a></nav></footer>
+<script src="images/tang/bearings/parts.js"></script><script src="../src/tang/view_joints.js"></script>
+<footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

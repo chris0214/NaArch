@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门窗与墙体 · NaScreen 01</title>
+<style>
+:root{--ink:#1c373a;--cinnabar:#974530;--edge:#c7d0c6;--paper:#f6f4ee;--jade:#244448;--split:50%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(94vw,1540px);margin:auto}
+h1,h2,p{margin:0}h1,h2{font-family:"Songti SC",SimSun,serif}h1{font-size:28px;letter-spacing:.08em}
+header,.actions,footer,nav,.brand,.guide{display:flex;align-items:center;gap:12px}
+header,footer,.actions{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--edge)}
+.seal{border-radius:5px;background:var(--cinnabar);padding:5px;color:#fff7eb;line-height:0}
+small,#counter{font:12px/1.4 Consolas,monospace;letter-spacing:.13em}
+.guide,footer{font-size:13px;color:#526969;flex-wrap:wrap}a,button{font:inherit;cursor:pointer;color:inherit}
+a{text-decoration-thickness:1px;text-underline-offset:5px}button{background:none;border:0;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cd8856;outline-offset:3px}
+nav{padding:14px 0;flex-wrap:wrap;gap:6px}nav button{padding:6px 18px;border-radius:4px}
+nav button:hover{background:#e8e9e1}nav button[aria-pressed=true]{background:var(--jade);color:white}
+#counter{margin-left:auto}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,23%);border-radius:5px;overflow:hidden}
+.art{position:relative;display:grid;place-items:center;background:linear-gradient(#253e48,#91a7ad);height:clamp(400px,56vh,790px);isolation:isolate}
+.art img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#front{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.divider{position:absolute;left:var(--split);top:0;bottom:0;border-left:1px solid #fffbec;filter:drop-shadow(1px 1px 1px #28464b)}
+.divider b{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:20px;background:var(--paper);width:38px;height:38px;border-radius:50%;text-align:center}
+#slider{cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+#compare:focus-within .divider b{outline:3px solid #cd8856}
+[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#20393b;color:#f4f1e8;padding:clamp(20px,2.1vw,43px)}
+aside small{color:#cebd9c}h2{font-size:clamp(23px,2.04vw,36px);line-height:1.38;margin:17px 0;letter-spacing:.03em}aside p{font-size:15px;color:#d3deda;line-height:1.96}
+#facts{font-size:13px;margin-top:20px;padding-top:14px;border-top:1px solid #526d6c;color:#e3d2ac;width:100%}
+.actions{width:100%;margin-top:24px;font-size:14px}.actions button{font-size:18px;border:1px solid #7b9090;border-radius:50%;width:36px;height:36px;margin-left:6px}.actions button:hover{background:#506b6f}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));gap:11px;margin:17px 0 24px}
+#strip button{text-align:left;padding:4px;border:1px solid transparent;border-radius:4px;max-width:285px}
+#strip img{width:100%;aspect-ratio:2;object-fit:cover;background:#728f99;border-radius:2px;display:block}
+#strip span{display:block;padding:5px 5px 0;font-size:14px}
+#strip button[aria-current=true]{border-color:var(--cinnabar);color:var(--cinnabar);background:#fffaf1}
+footer{padding:14px 0 26px;border-top:1px solid var(--edge)}
+@media(max-width:850px){
+header{padding:12px 0}.guide{display:none}nav button{padding:5px 10px}section{display:block}.art{height:auto;aspect-ratio:1.49}aside{padding:16px 23px}h2{margin:5px 0}aside p{line-height:1.65}#facts,.actions{margin-top:10px}#facts{padding-top:8px}#strip{gap:4px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#counter{display:none}
+}
+#scene{font:13px/1.55 Consolas,"Microsoft YaHei UI",monospace;color:#faf4ea;margin-top:12px;word-break:break-all}
+#strip button:hover{border-color:#beaa93}
+#slider{touch-action:pan-y}
+@media(max-width:850px){.guide{display:flex}.guide span{display:none}.art{aspect-ratio:1.22}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span class="seal"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 36H37M5 36V4H35V36M2 4H38M5 9H35M20 9V36M5 24H35M5 27H35M9 13H16V20H9ZM24 13H31V20H24ZM5 17H9M16 17H24M31 17H35M12.5 9V13M12.5 20V24M27.5 9V13M27.5 20V24M9 30H16V33H9ZM24 30H31V33H24Z"/></svg></span>
+<div><h1>门窗与墙体</h1><small>NASCREEN　/　01</small></div></div>
+<div class="guide"><span>中式古建　·　Houdini 22</span><a href="门窗与墙体使用说明.md">使用说明 ↗</a></div>
+</header>
+<nav id="nav" aria-label="分类"></nav>
+<section>
+<div class="art"><img id="hero" alt="">
+<div id="compare" hidden><img id="front" alt="同一组隔扇门闭合的样子" src="images/screen/closed.webp"><div class="divider"><b>↔</b></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="左侧闭合与右侧打开对比"></div>
+</div>
+<aside aria-live="polite"><small id="label"></small><h2 id="title"></h2><p id="note"></p><div id="facts"></div><a id="scene">打开对应工程 ↗</a>
+<div class="actions"><a id="zoom" target="_blank" rel="noopener">查看原图 ↗</a><span><button id="previous" aria-label="前一张">←</button><button id="next" aria-label="后一张">→</button></span></div>
+</aside>
+</section>
+<div id="strip" aria-label="切换图片"></div>
+<footer><span>左右方向键换图。Houdini 实际模型，Cycles 布光渲染。</span><a href="石阶与须弥座图册.html">石阶与须弥座 ↗</a><a href="汉白玉栏杆图册.html">汉白玉栏杆 ↗</a><a href="石桥图册.html">石桥 ↗</a><a href="屋顶图册.html">亭榭与屋顶 ↗</a></footer>
+</main>
+<script>
+const groups=[
+ [
+  "厅堂与立面",
+  "HALL",
+  [
+   [
+    "hall",
+    "歇山厅堂",
+    "明间设门，两侧布支摘窗，山面砌青砖墙。前后石阶对准门洞。调整柱距后，十个开间里的门、窗和墙会按新尺寸重排。",
+    "三开间　·　面阔 10.36 米　·　进深 6.16 米"
+   ],
+   [
+    "porch",
+    "从石阶看入口",
+    "石栏在明间前断开，门内侧两扇向外开。可以顺着门槛往两侧看柱础、槛墙压顶和窗下横木的交接。",
+    "中扇外开 64°　·　上窗支起 24°"
+   ],
+   [
+    "facade",
+    "三开间立面",
+    "中间四扇隔扇门，两边各有三列冰裂纹窗。独立使用时能从一间调到七间，相邻开间共用立柱。",
+    "隔扇 4 扇　·　支摘窗 6 列　·　槛墙 2 段"
+   ],
+   [
+    "wall",
+    "粉墙青砖脚",
+    "错缝青砖沿墙脚排布，压顶石线隔开砖面和抹灰面。关闭独立柱框，就能把这一段墙嵌入自己的木构架。",
+    "净宽 3.16 米　·　净高 2.87 米　·　95 块砖"
+   ]
+  ]
+ ],
+ [
+  "隔扇门",
+  "DOORS",
+  [
+   [
+    "door",
+    "朱漆四扇",
+    "上段步步锦透光，中间绦环板放缠枝莲，下段裙板压入回纹角花。上方横披窗单独选用万字纹。",
+    "四扇　·　精雕　·　朱漆石青"
+   ],
+   [
+    "closed",
+    "拖动看开合",
+    "拖动白线，左边是合拢的门，右边是中间两扇打开的样子。外侧两扇留在原位，两张图的相机和灯光相同。",
+    "左侧 0°　·　右侧 76°"
+   ],
+   [
+    "opened",
+    "开门后的净空",
+    "铜环跟着门扇转到两侧。调整开合角度时，步步锦和窗纸会随门扇转动，纹理位置保持不变。",
+    "中间两扇外开 76°"
+   ],
+   [
+    "pull",
+    "花形铜铺首",
+    "起伏的花瓣形底座承托圆环。门钉、铜板、轴套和圆环各有几何厚度，可以按金属件筛出。",
+    "精雕　·　铜环与花形底座"
+   ],
+   [
+    "carving",
+    "裙板团花",
+    "上下卷草从团花两端舒展开来，四角以回纹收边。切到素面线脚，可以保留框边，去掉花饰。",
+    "双层花瓣　·　回纹角花　·　描金线脚"
+   ],
+   [
+    "blue",
+    "黛青六扇",
+    "加宽开间后换成六扇，门心用浅木万字纹，横披改直棂。绦环板上换用如意卷云。",
+    "净宽 4.42 米　·　黛青浅木"
+   ],
+   [
+    "empty",
+    "深栗透空",
+    "撤去背衬窗纸，从斜侧看棂条的厚度、阴影和门后的空间。正面的棂条和边框仍保留。",
+    "净宽 4.07 米　·　深栗原木　·　外开 31°"
+   ]
+  ]
+ ],
+ [
+  "支摘窗",
+  "WINDOWS",
+  [
+   [
+    "window",
+    "支摘窗与槛墙",
+    "上窗从横披下面向外支起，下窗留在原位。暖杏色窗纸衬出深栗色冰裂纹，窗下青砖逐层错缝。",
+    "三列　·　窗下墙高 0.792 米　·　上扇 52°"
+   ],
+   [
+    "stay",
+    "撑杆落点",
+    "每扇上窗有两根撑杆。下端落在固定横档，上端托住窗扇下沿。角度太小时，撑杆自动收起。",
+    "侧视近景　·　木撑杆与铜轴"
+   ],
+   [
+    "ice",
+    "斜棂交接",
+    "相邻格子共用一根木棂。斜棂交汇处按格子的边界切分，开口内侧也保留了厚度和倒角。",
+    "冰裂纹种子 131　·　棂条宽 20 毫米"
+   ],
+   [
+    "removed",
+    "下扇摘除",
+    "下方三扇整体移去，保留固定的立框和横档。对照第一张，上扇纹样、开合角度和位置都不变。",
+    "上扇 3 扇　·　下扇 0 扇"
+   ]
+  ]
+ ],
+ [
+  "四种棂格",
+  "LATTICE",
+  [
+   [
+    "pattern0",
+    "直棂",
+    "竖向木棂在框内等距排开。四张纹样采用相同的单列窗、镜头和绢白窗纸，方便比较疏密。",
+    "单列窗　·　净宽 2 米　·　参考间距 141 毫米"
+   ],
+   [
+    "pattern1",
+    "步步锦",
+    "矩形逐层向内收，以短棂连接内外两圈。转角靠横棂收头，交接处能看到木条分缝。",
+    "朱漆　·　单列上扇"
+   ],
+   [
+    "pattern2",
+    "万字纹",
+    "每个折角顺次旋转，接入相邻纹样。改变窗框宽高后，折线按可用尺寸重新排布。",
+    "朱漆　·　单列上扇"
+   ],
+   [
+    "pattern3",
+    "冰裂纹",
+    "在窗框内布置有规则扰动的点，以邻近点的等距线分格。改变种子就能换一组纹样，保持种子和尺寸可以重复生成。",
+    "朱漆　·　单列上扇　·　种子 131"
+   ]
+  ]
+ ]
+];
+const $=id=>document.getElementById(id),src=id=>'images/screen/'+id+'.webp';
+let group=0,index=0;
+function show(g,i){
+ group=(g+groups.length)%groups.length;
+ const [tab,tag,items]=groups[group];
+ index=(i+items.length)%items.length;
+ const [file,title,note,stats]=items[index],compare=file==='closed';
+ $('nav').innerHTML=groups.map(([title],k)=>'<button data-id="'+k+'" aria-pressed="'+(k===group)+'">'+title+'</button>').join('')+'<span id="counter">'+(index+1)+'　/　'+items.length+'</span>';
+ $('strip').innerHTML=items.map(([key,label],k)=>'<button data-id="'+k+'" aria-current="'+(k===index)+'"><img alt="" src="'+src(key)+'"><span>'+label+'</span></button>').join('');
+ $('hero').src=src(compare?'opened':file);
+ $('hero').alt=title;
+ $('label').textContent=tag+'　/　'+String(index+1).padStart(2,'0');
+ $('title').textContent=title;
+ $('note').textContent=note;
+ $('facts').textContent=stats;
+ const scene=group===0?({facade:'',hall:'_Hall',porch:'_Hall',wall:'_Wall'})[file]:group===1?'_Door':'_Window';
+ $('scene').href='../examples/NaScreen'+scene+'.hip';
+ $('scene').textContent='工程　NaScreen'+scene+'.hip ↗';
+ $('zoom').href=src(file);
+ $('zoom').textContent=compare?'闭合原图 ↗':'查看原图 ↗';
+ $('compare').hidden=!compare;
+ if(typeof history!=='undefined' && location.hash!=='#'+file) {
+    try {history.replaceState(null,'','#'+file)} catch(e) {}
+ }
+}
+$('slider').oninput=()=>document.documentElement.style.setProperty('--split',$('slider').value+'%');
+for(const id of ['nav','strip'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=Number(b.dataset.id);if(id==='nav')show(k,0);else show(group,k)};
+$('previous').onclick=()=>show(group,index-1);
+$('next').onclick=()=>show(group,index+1);
+document.addEventListener('keydown',e=>{if(e.target===$('slider'))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(group,index+(e.key==='ArrowLeft'?-1:1))}});
+function openView(){
+ const key=location.hash.slice(1);
+ for(let i=0;i<groups.length;i++){const j=groups[i][2].findIndex(item=>item[0]===key);if(j>=0){show(i,j);return}}
+ show(0,0);
+}
+window.addEventListener('hashchange',openView);
+openView();
+</script>
+<footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body>
+</html>

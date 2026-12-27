@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中式亭榭与屋顶 · NaRoof 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#212d2f;font:15px/1.65 "Microsoft YaHei UI",sans-serif}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #de804f;outline-offset:3px}main{width:min(1500px,94%);margin:auto}header,.row,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:24px 0 19px;border-bottom:1px solid #c9cec6}.brand{display:flex;align-items:center;gap:14px}.mark{background:#943c2a;width:44px;height:44px;display:grid;place-items:center;color:#fff3df;border-radius:3px}h1,h2,p{margin:0}h1,h2{font-family:"Songti SC",SimSun,serif}h1{font-size:26px;letter-spacing:.09em}small,.counter{font:12px/1.4 Consolas,monospace;letter-spacing:.13em}.quiet{color:#5f6f6c}nav{justify-content:flex-start;padding:14px 0;gap:6px;flex-wrap:wrap}nav button{padding:6px 17px;border-radius:4px}nav button[aria-pressed=true]{background:#223f40;color:white}nav button:hover:not([aria-pressed=true]){background:#e5e7df}.counter{margin-left:auto;color:#51615c}
+.display{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,23%);border-radius:5px;overflow:hidden;background:#202d34}.frame{display:flex;align-items:center;justify-content:center;min-width:0;background:linear-gradient(#41535f,#1e2832);min-height:340px;height:clamp(390px,57vh,760px)}.frame img{display:block;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.display aside{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#203438;color:#eee8da;padding:clamp(20px,2.1vw,42px)}aside small{color:#c2bc9f}h2{font-size:clamp(24px,2.1vw,38px);line-height:1.3;letter-spacing:.03em;margin:18px 0}aside p{color:#d2dad6;font-size:15px;line-height:1.95}#stats{border-top:1px solid #496062;padding-top:14px;margin-top:22px;width:100%;font-size:13px;color:#d7cdb2}.row{margin-top:22px;width:100%}.row button{font-size:20px;line-height:36px;width:38px;border:1px solid #657978;border-radius:50%}.row button:hover{background:#456361}.row span{display:flex;gap:8px}#full{font-size:14px;color:#e7dac2}#full:hover{text-decoration:underline}.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:17px 0 24px}.strip button{padding:4px;border:1px solid transparent;border-radius:4px;text-align:left;max-width:240px}button[aria-current=true]{border-color:#964530;color:#8f3827;background:#fff9ee}.strip img{display:block;width:100%;aspect-ratio:1.84;object-fit:cover;border-radius:2px;background:#344651}.strip b{display:block;padding:6px 6px 2px;font-weight:500;font-size:14px}.foot{padding:12px 0;border-top:1px solid #c9cec6;font-size:13px;color:#65726c}.foot a{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(max-width:860px){.display{display:block}.frame{height:auto;aspect-ratio:1.65;min-height:0}.display aside{padding:18px 23px}aside h2{margin:8px 0;font-size:24px}aside p{font-size:14px}#stats,.row{margin-top:10px}#stats{padding-top:10px}.strip{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:4px;margin:11px 0}.strip b{font-size:13px}nav button{padding:5px 9px}header{padding:15px 0}.foot{flex-wrap:wrap}header .quiet{display:none}.counter{display:none}}
+details{border-top:1px solid #c9cec6;padding:12px 0}summary{color:#7d3425;cursor:pointer;letter-spacing:.025em}details p{color:#50635f;font-size:14px;margin:7px 0 13px}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr));gap:8px 20px;margin:6px 0 14px}.values div{border-bottom:1px solid #dadbd0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0;font-size:14px}.values dt{color:#53655f}.values dd{text-align:right;font-weight:500;color:#1a403f;margin:0;font-variant-numeric:tabular-nums}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="mark"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M3 20Q7 25 15 11H21Q29 25 33 20M4 23Q18 27 32 23M11 8Q13 12 16 11M25 8Q23 12 20 11M10 25V30M26 25V30M9 28H27M4 20V17M32 20V17"/></svg></span><div><h1>中式亭榭与屋顶</h1><small>NAROOF &nbsp; / &nbsp; 03</small></div></div><span class="quiet">整亭与独立构件　·　Houdini 22</span></header>
+<nav id="nav" aria-label="图册分组"></nav>
+<section class="display">
+<a class="frame" id="zoom" target="_blank" title="查看原图"><img id="hero" alt=""></a>
+<aside aria-live="polite">
+<small id="label"></small><h2 id="name"></h2><p id="note"></p><div id="stats"></div>
+<div class="row"><a id="full" target="_blank">查看原图 ↗</a><span><button aria-label="上一张" id="prev">←</button><button aria-label="下一张" id="next">→</button></span></div>
+</aside></section>
+<div class="strip" id="strip" aria-label="选择视图"></div>
+<details><summary>查看本图的中文参数与构件数量</summary><p id="counts"></p><dl class="values" id="values"></dl><p>在 Houdini 中选中 /obj/NaRoof，按图中参数调整。此处只展示关键设置。入口宽度会随柱间净空收窄。</p></details>
+<div class="foot"><span>用 ← → 切图。素模与配色图均以 Houdini 网格在 Cycles 中渲染，配色图另有灯光和材质。</span><a href="使用说明.md">使用说明 ↗</a></div>
+</main>
+<script>
+const parts=[
+ ["整亭",[
+  ["trial_color","歇山亭 · 当前尺寸","沿用你调过的出檐和宋式举折。前后各让出一间做入口，其余八间沿柱设置回纹坐凳栏。","面阔 6 米　出檐 2.005 米｜10 柱"],
+  ["front","入口正面","三间等宽，踏步对准明间。改变开间或柱径后，入口宽度随柱间净空调整。","前后对穿｜每道 4 级"],
+  ["square","四角攒尖亭","四根柱子围成方形柱网，正面开口。其余三边配素坐凳，柱脚换用素覆盆。","内切半径 2.27 米｜柱身净高 2.88 米"],
+  ["teal","六角攒尖亭","六面各设一间，六根檐柱落在转角。莲瓣座向上收拢到金色宝顶。","内切半径 3.72 米｜12 组斗拱"],
+  ["octagon","八角攒尖亭","轮廓转为八角后，台基随柱圈向外扩展。前后两面留作入口，其余六面有回纹靠背。","内切半径 3.33 米｜16 组斗拱"],
+  ["wide_octagon","八角亭 · 大出檐","保留试调时的 2.005 米出檐和宋式举折，柱圈内切半径增至 7.62 米。每边仍为一间，长坐凳下方增加中间支撑。","柱圈对边距 15.24 米｜8 柱"],
+  ["glaze","歇山亭 · 青瓦","放宽面阔和进深，保留三间面阔。上部山花向里退，下部披檐转向四角。","面阔 12 米　进深 8 米｜10 柱"],
+  ["gold","庑殿亭 · 金瓦","四个坡面交汇出正脊，脊端微微上扬。柱网、台基和座椅沿用常规歇山亭的尺寸。","面阔 12 米　进深 8 米｜10 柱"]]],
+ ["柱网与石作",[
+  ["stage","六角柱网","单独输出柱网与台基。柱位跟随开间，增加补间斗拱只会影响柱顶以上的部分。","6 根檐柱｜4 段坐凳栏"],
+  ["braces","雀替与柱头","雀替安装在檐枋和柱身交接处。两侧用同一条曲线镜像，卷草和柱头线脚可以关闭。","柱身净高 3.18 米｜收分 6.8%"],
+  ["seat","回纹坐凳栏","每一段都从柱间分成若干小格。转角共用截面，避免两根木条叠在一起。面板还可切换素坐凳或关闭。","坐面高 0.465 米"],
+  ["stairs","踏步与垂带石","踏步从地面等分到台基顶面。每侧的斜石上都加了一条圆角压顶，顺着坡度接到上方平台。","单级高 0.18 米　进深 0.34 米"],
+  ["terrace","八面踏步","切换到仅台基与踏步，入口设为每面一处。方砖错开半砖铺设，边缘按八角轮廓裁切。","台基高 0.72 米｜8 道踏步"],
+  ["lower","六角柱网 · 素模","单独检查柱脚、柱头雀替、扶手和台基的位置。柱径与柱础会随窄开间自动收小。","柱圈内切半径 3.72 米"]]],
+ ["柱础对照",[
+  ["base","莲瓣覆盆","方形底板托住圆形石础，沿外圈起十六瓣浅浮雕。按左右键比较同一根柱子下的另外两种做法。","精细档｜柱脚直径 0.364 米"],
+  ["bowl","素覆盆","保留下宽上窄的圆弧和颈部线脚，去掉莲瓣。更换柱础后，柱身和上方屋架一起调整高度。","柱身净高和地坪标高保持不变"],
+  ["drum","鼓镜","三种样式里最低的一款。柱脚与方形底板之间只留一圈圆鼓和几道细线脚。","同一机位｜同一尺寸与配色"]]],
+ ["素模与屋面",[
+  ["trial","试调歇山亭","当前工程默认显示素模。输入进深 8 米，面阔 6 米时实际进深限制为 5.4 米。","3,248 件瓦｜305,537 个多边形"],
+  ["wudian","庑殿顶","四坡汇入一条正脊。推山递减率控制两端向外延伸的距离，翼角起翘与冲出分别可调。","面阔 12 米　进深 8 米｜5,288 件瓦"],
+  ["xieshan","歇山顶","上部山花向内退，下部四坡转向翼角。收山距离改变山花与披檐的比例。","面阔 12 米　进深 8 米｜5,316 件瓦"],
+  ["zanjian","六角攒尖顶","六条角脊向中心收拢，莲瓣座和宝顶收口。可切换四、六、八角，角部斗拱跟随变化。","内切半径 3.72 米｜2,718 件瓦"],
+  ["pure","仅屋顶","切换到「仅屋顶」，可单独输出瓦面、檐椽和脊身，继续与其他构件组合。","庑殿顶　/　不含斗拱与梁架"]]],
+ ["斗拱与梁架",[
+  ["joint_color","转角斗拱","每个转角共用一座大斗。斜向出挑的拱臂承接两面檐枋，下层枋心连续转角。","青瓦朱漆　/　转角近景"],
+  ["bracket","柱头与补间","三层拱臂从下往外挑出。下层大斗落在枋上，横拱两侧的小斗承接上层构件。","青瓦朱漆　/　沿檐近景"],
+  ["frame","仅斗拱梁架","从开间位置向上排出横梁、短柱与檩条。按生成范围可单独输出这一层。","三间 × 两间｜20 组斗拱"],
+  ["frame_color","梁架分色","构件按组分色，方便查看横梁、檩条、枋和多层斗拱之间的位置。","独立木作　/　朱漆配色"],
+  ["under","歇山仰视","移到屋面下方，检查内梁、檩条与椽列怎样衔接。","歇山顶　/　底面"],
+  ["eave","檐口与角梁","飞椽和檐椽分为两列。檐角处加收边，角梁下方对应斜向斗拱。","庑殿顶　/　檐下仰视"]]],
+ ["瓦作细节",[
+  ["ridge","翼角收边","屋脊上方保持干净的弧线。脊座垫在收尾的瓦件上，角梁端面和檐口保留素面与线脚。","庑殿顶　/　斜脊近景"],
+  ["detail","瓦当与滴水","筒瓦以圆形花纹瓦当收头。板瓦向外伸出，落在尖形滴水上。","庑殿顶　/　檐角近景"],
+  ["crest","素脊端头","正脊从中段连续向外上扬，端面以分层围边收口。上扬量可手动调至零。","歇山顶　/　正脊端部"],
+  ["gable","山花与博风","斜向博风板围住竖向山花板，中央保留花瓣、悬饰和两侧卷草。","歇山顶　/　山面近景"],
+  ["crown","莲座与宝顶","双层莲瓣环绕基座，上接宝珠与尖顶。可单独改变攒尖宝顶倍率。","攒尖顶　/　屋顶中心"]]]
+];
+const fields={"assembly":["生成范围",3,["仅屋顶","屋顶与斗拱梁架","仅斗拱梁架","完整亭子","仅柱网与台基","仅台基与踏步"]],"roof":["屋顶形式",0,["庑殿顶","歇山顶","攒尖顶"]],"quality":["建模精度",2,["轮廓 · 隐去瓦件","标准 · 简化细部","精细 · 瓦作与脊饰"]],"palette":["预览配色",0,["素模 · 灰白","青瓦 · 朱漆描金","琉璃 · 金瓦朱漆"]],"width":["面阔（米）",12,null],"depth":["进深（米）",8,null],"inset":["收山距离（米）",1.18,null],"sides":["攒尖边数",1,["四角","六角","八角"]],"radius":["柱圈内切半径（米）",3.72,null],"overhang":["出檐（米）",1.06,null],"profile":["举架方式",0,["清式 · 五七八九举","宋式 · 四步举折示例","自定 · 檐至脊四步"]],"lift":["翼角起翘（米）",0.8,null],"push":["推山递减率",0.1,null],"bays":["面阔间数",1,["一间","三间","五间","七间"]],"deepbays":["进深间数",2,null],"fillsets":["每间补间斗拱数",1,null],"tiers":["斗拱层数",1,["双层","三层"]],"postheight":["柱身净高（米）",3.18,null],"diameter":["柱脚直径（米）",0.364,null],"footscale":["柱础大小倍率",1,null],"footstyle":["柱础形式",2,["鼓镜","素覆盆","莲瓣覆盆"]],"seatstyle":["坐凳栏",2,["不设","素坐凳","带回纹靠背"]],"seatheight":["坐面高度（米）",0.465,null],"access":["踏步入口",2,["不设踏步","正面","前后对穿","每面一处"]],"podiumheight":["台基高度（米）",0.72,null],"apron":["柱外留边（米）",0.795,null],"paversize":["方砖边长（米）",0.545,null],"staircount":["每道踏步级数",4,null],"tread":["踏面进深（米）",0.34,null],"stairwidth":["踏步净宽（米）",2.68,null]};
+const presets={"wudian":[{},[10,2,8,20,400971,8]],"xieshan":[{"roof":1},[10,2,8,20,403801,8]],"zanjian":[{"roof":2},[6,2,4,12,256156,7.44]],"upper":[{"assembly":1,"roof":1},[0,0,0,20,344879,8]],"frame":[{"assembly":2,"roof":1},[0,0,0,20,28474,8]],"pure":[{"assembly":0},[0,0,0,0,317081,8]],"lower":[{"assembly":4,"roof":2},[6,2,4,0,34968,7.44]],"terrace":[{"assembly":5,"roof":2,"sides":2,"access":3},[0,8,0,0,4386,7.44]],"square":[{"roof":2,"sides":0,"radius":2.27,"postheight":2.88,"footstyle":1,"seatstyle":1,"access":1},[4,1,3,8,161126,4.54]],"octagon":[{"roof":2,"sides":2,"radius":3.33,"postheight":3.12},[8,2,6,16,257042,6.66]],"trial":[{"roof":1,"width":6,"sides":2,"radius":7.62,"overhang":2.005,"profile":1,"grade1":0.526,"grade2":0.992,"grade3":1.252,"grade4":1.572},[10,2,8,20,305537,5.4]],"drum":[{"roof":1,"width":6,"sides":2,"radius":7.62,"overhang":2.005,"profile":1,"grade1":0.526,"grade2":0.992,"grade3":1.252,"grade4":1.572,"footstyle":0},[10,2,8,20,286337,5.4]],"bowl":[{"roof":1,"width":6,"sides":2,"radius":7.62,"overhang":2.005,"profile":1,"grade1":0.526,"grade2":0.992,"grade3":1.252,"grade4":1.572,"footstyle":1},[10,2,8,20,290817,5.4]],"wide_octagon":[{"roof":2,"width":6,"sides":2,"radius":7.62,"overhang":2.005,"profile":1,"grade1":0.526,"grade2":0.992,"grade3":1.252,"grade4":1.572},[8,2,6,16,671742,15.24]]};
+const shots={"trial_color":["trial",1],"front":["trial",1],"square":["square",1],"teal":["zanjian",1],"octagon":["octagon",1],"glaze":["xieshan",1],"gold":["wudian",2],"stage":["lower",1],"braces":["trial",1],"seat":["trial",1],"stairs":["trial",1],"terrace":["terrace",0],"lower":["lower",0],"base":["trial",1],"bowl":["bowl",1],"drum":["drum",1],"trial":["trial",0],"wudian":["wudian",0],"xieshan":["xieshan",0],"zanjian":["zanjian",0],"pure":["pure",0],"joint_color":["wudian",1],"bracket":["wudian",1],"frame":["frame",0],"frame_color":["frame",1],"under":["upper",0],"eave":["wudian",0],"ridge":["wudian",0],"detail":["wudian",0],"crest":["xieshan",0],"gable":["xieshan",0],"crown":["zanjian",0],"wide_octagon":["wide_octagon",1]};
+const $=id=>document.getElementById(id),src=n=>'images/'+n+'.webp';
+let g=0,i=0;
+function describe(file){
+ const [model,palette]=shots[file];
+ const [values,[posts,entries,seats,brackets,faces,depth]]=presets[model];
+ const v=Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,values[k]??f[1]]));
+ v.palette=palette;
+ const keys=['assembly','roof','quality','palette',...(v.roof===2?['sides','radius']:['width','depth','bays','deepbays'])];
+ if([0,1,3].includes(v.assembly))keys.push('overhang','profile','lift',...(v.roof===0?['push']:v.roof===1?['inset']:[]));
+ if(brackets)keys.push('fillsets','tiers');
+ if(posts)keys.push('postheight','diameter','footstyle','footscale','seatstyle',...(seats?['seatheight']:[]));
+ if(v.assembly>=3)keys.push('podiumheight','apron','paversize','access',...(entries?['staircount','tread','stairwidth']:[]));
+ const info=[posts&&posts+' 根檐柱',brackets&&brackets+' 组斗拱',seats&&seats+' 段坐凳栏',entries&&entries+' 道踏步',faces.toLocaleString('zh-CN')+' 个多边形'];
+ if(v.roof!==2&&v.depth!==depth)info.push('实际进深 '+depth+' 米');
+ $('counts').textContent=info.filter(Boolean).join('　·　');
+ $('values').innerHTML=keys.map(k=>'<div><dt>'+fields[k][0]+'</dt><dd>'+(fields[k][2]?.[v[k]]??v[k])+'</dd></div>').join('');
+}
+function show(a,b){
+ g=(a+parts.length)%parts.length;
+ const group=parts[g][1]; i=(b+group.length)%group.length;
+ const [file,title,note,stats]=group[i];
+ $('nav').innerHTML=parts.map(([t],j)=>'<button aria-pressed="'+(j===g)+'" data-n="'+j+'">'+t+'</button>').join('')+'<span class="counter">'+String(i+1).padStart(2,'0')+' / 0'+group.length+'</span>';
+ $('strip').innerHTML=group.map(([n,t],j)=>'<button data-n="'+j+'" aria-current="'+(j===i)+'"><img alt="" src="'+src(n)+'"><b>'+t+'</b></button>').join('');
+ $('hero').src=$('full').href=$('zoom').href=src(file);
+ $('hero').alt=title; $('name').textContent=title;$('note').textContent=note;$('stats').textContent=stats;
+ $('label').textContent=['PAVILIONS','TIMBER & STONE','COLUMN BASES','FORMS','TIMBER FRAME','ROOF DETAILS','HOUDINI'][g]+'  /  0'+(i+1);
+ describe(file);
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.n,0)};
+$('strip').onclick=e=>{const b=e.target.closest('button');if(b)show(g,+b.dataset.n)};
+$('next').onclick=()=>show(g,i+1);$('prev').onclick=()=>show(g,i-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(g,i+(e.key==='ArrowRight'?1:-1))}});
+function openShot(){
+ const key=location.hash.slice(1);
+ const section=parts.findIndex(([group,rows])=>rows.some(r=>r[0]===key));
+ if(section<0)show(0,0);
+ else show(section,parts[section][1].findIndex(r=>r[0]===key));
+}
+window.addEventListener('hashchange',openShot);
+openShot();
+</script><footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

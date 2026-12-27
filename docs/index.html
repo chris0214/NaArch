@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NaArch · 中式古建筑生成器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23974530'/%3E%3Cpath fill='none' stroke='%23fff7eb' stroke-width='2' d='M3 7 Q20 11 37 7 M5 11 Q20 15 35 11 M7 12V33H15A8 8 0 1 1 25 33H33V12'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#173538;font:15px/1.69 "Microsoft YaHei UI",sans-serif}main{width:min(94vw,1420px);margin:auto}header,footer,.links,.files{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,footer{justify-content:space-between;border-bottom:1px solid #bbc7bc;padding:24px 0 17px}
+h1,h2,p{margin:0}h1,h2{font-family:STSong,SimSun,serif;letter-spacing:.065em}h1{font-size:clamp(26px,3vw,40px);line-height:1.24}h2{font-size:27px;line-height:1.42;margin:10px 0}
+header p,.detail,footer{color:#53635f;font-size:14px}.meta{font:13px Consolas,"Microsoft YaHei UI",monospace;color:#8a3724;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 19px;margin:22px 0}
+article{background:#fffcf6;border:1px solid #dadace;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.visual{display:grid;background:#34494d;align-items:center;aspect-ratio:1.59;overflow:hidden}.visual img{width:100%;height:100%;object-fit:contain;min-height:0}
+.copy{padding:22px 25px;display:flex;flex-direction:column;flex:1}.links{margin:19px 0;gap:16px;font-size:14px}.files{gap:7px;padding-bottom:16px}
+a{color:inherit;text-underline-offset:4px}.main{border-radius:3px;padding:8px 15px;background:#22504f;color:#fff;text-decoration:none}
+.files a{padding:4px 9px;text-decoration:none;font-size:14px;background:#e7eee9;border-radius:3px}
+a:hover{text-decoration-thickness:2px}.files a:hover,.main:hover{background:#963f2c;color:white}
+a:focus-visible{outline:3px solid #db8148;outline-offset:2px}
+.detail{margin-top:auto;border-top:1px solid #ccd3cc;padding-top:13px}
+.lead{grid-column:1/-1;background:#173638;color:#fff9e8;display:grid;grid-template-columns:1.55fr 1fr;border:0}
+.lead .visual{aspect-ratio:auto;min-height:0}.lead img{object-fit:contain}.lead .copy{justify-content:center;padding:clamp(22px,3vw,52px)}
+.lead .meta{color:#f0cc8c}.lead h2{font-size:clamp(30px,3vw,48px)}.lead .main{background:#e0bb83;color:#1a3232}
+.lead .detail{color:#ccded4;margin-top:5px;border-color:#476163}.lead .files a{color:white;background:#315456}.lead a:hover{color:#f5ce8e}.lead .main:hover{color:#18393b;background:#fbdfae}
+footer{align-items:flex-start;gap:15px;border-bottom:0;border-top:1px solid #bbc7bc;margin:28px 0 38px}footer p{max-width:830px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr}.lead img{object-fit:contain}.lead .visual{aspect-ratio:1.695}}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:14px}header{gap:7px}.links{gap:13px}.copy{padding:21px}.visual{aspect-ratio:1.55}}
+@media(min-width:1051px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.grid>article:not(.lead){grid-column:span 2}.grid>article:nth-last-child(-n+2):not(.lead){grid-column:span 3}}
+
+    header{align-items:baseline}header a{font-weight:600}header p{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .op{margin-top:9px;font:13px/1.6 Consolas,monospace;color:#64685f;overflow-wrap:anywhere;user-select:all}.lead .op{color:#c2d9d2}
+    article{scroll-margin:15px}.grid>article:not(.lead){min-width:0}.lead{grid-template-columns:1.54fr 1fr}.lead .copy{padding:clamp(24px,3vw,42px)}.lead h2{font-size:clamp(30px,3vw,42px)}.lead img{object-fit:contain}
+    .jump{display:flex;align-items:center;gap:13px 21px;flex-wrap:wrap;font-size:14px;margin-top:18px} .jump a{text-decoration:none;border-bottom:1px solid #83948b}
+    .jump a:hover{color:#8a3724;border-color:#8a3724}
+    .how{margin-top:15px;font-size:14px;line-height:1.8;color:#4a5d5a} .how b{color:#173538}
+    details{margin:15px 0;padding:12px 0;font-size:15px;border-top:1px solid #cccfc6;border-bottom:1px solid #cccfc6}
+    summary{cursor:pointer;font-weight:bold}details p{margin-top:12px;max-width:65em}
+    .op,.links,.files{overflow-wrap:anywhere}.links{margin:14px 0} .files a{font-size:13px}
+    @media(min-width:1051px){.grid>article:nth-last-child(-n+2):not(.lead){grid-column:span 2}}
+    @media(max-width:1050px){.lead{grid-template-columns:1fr}.lead .visual{aspect-ratio:2.04}.grid>article:last-child{grid-column:1/-1}.grid>article:last-child .visual{max-height:350px;aspect-ratio:auto}}
+    @media(max-width:680px){.jump{gap:8px 16px}.grid>article:last-child .visual{aspect-ratio:1.55}header{padding-top:12px}header p{font-size:13px}.lead .copy{padding:21px}}
+    </style></head><body><main>
+    <header><h1>NaArch · 中式古建筑生成器</h1><p>NaArch　/　Houdini 22　·　52 份工程　·　16 个数字资产</p></header>
+    <nav class="jump" aria-label="按用途浏览"><a href="#NaTang">唐式殿堂</a><a href="#NaQing">清式营造</a><a href="#NaRoof">亭榭与楼阁</a><a href="#NaCorridor">游廊</a><a href="#NaScreen">门窗与院墙</a><a href="#NaPave">园路与石作</a><a href="#NaPaifang">牌坊</a><a href="#NaBridge">三类桥梁</a><a href="../README.md">快速使用 ↗</a></nav>
+    <p class="how">初次使用，先用 Houdini 打开 <b>examples</b> 文件夹中的示例，选中物体层的主节点调中文参数。已有场景可从 <b>assets/otls</b> 文件夹加载独立节点。鼠标停在示例名上可看文件名。</p>
+    <div class="grid"><article id="NaTang" class="lead"><a class="visual" href="唐式殿堂图册.html"><img src="images/tang/final/fo.webp" alt="佛光寺东大殿型，打开唐式图册"></a>
+<div class="copy"><div class="meta">NaTang　/　1.7　·　2 份工程</div><h2>唐式殿堂 · 双样板</h2><p>三间歇山与七间庑殿。从两种柱网出发，分别生成铺作、明暗梁架和逐片瓦面，可切换木构与单朵斗栱。</p>
+<div class="links"><a class="main" href="唐式殿堂图册.html">浏览图册 ↗</a><a href="唐式殿堂使用说明.md">使用说明</a><a download href="../assets/otls/NaTang.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaTang_Nanchan.hip" title="NaTang_Nanchan.hip">南禅寺大殿</a><a download href="../examples/NaTang_Foguang.hip" title="NaTang_Foguang.hip">佛光寺东大殿</a></div>
+<p class="detail"><a href="唐式内槽与两山.html">内槽与两山 ↗</a>　<a href="唐式梁架承托.html">梁架承托 ↗</a>　<a href="唐式梁架榫卯.html">榫卯拆看 ↗</a>　<a href="唐式榫卯与转角.html">转角拆看 ↗</a>　<a href="唐式木作细部.html">木作拆件 ↗</a>　<a href="唐式殿堂图册.html#nanframe">四椽栿 ↗</a>　<a href="唐式殿堂图册.html#foset">双下昂 ↗</a>　<a href="唐式檐角精修.html">檐角精修对照 ↗</a></p><div class="op">naroof::tang_hall::1.7</div></div></article>
+<article id="NaQing"><a class="visual" href="清式营造图册.html"><img src="images/qing/hall.webp" alt="清式三间歇山殿，打开联动图册"></a>
+<div class="copy"><div class="meta">NaQing　/　1.0　·　2 份工程</div><h2>清式营造 · 组合生成</h2><p>改一次斗口，联动柱网、斗栱、梁架、屋面和门窗。可在同一柱网上分八层拼装，也可用调查尺寸测试乾清门。</p>
+<div class="links"><a class="main" href="清式营造图册.html">浏览图册 ↗</a><a href="清式营造使用说明.md">使用说明</a><a download href="../assets/otls/NaQing.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaQing.hip" title="NaQing.hip">三间歇山</a><a download href="../examples/NaQing_Qianqing.hip" title="NaQing_Qianqing.hip">乾清门联动测试</a></div>
+<p class="detail"><a href="清式营造图册.html#layers">看分层 ↗</a>　<a href="清式营造图册.html#scale">试算柱网 ↗</a>　<a href="清式营造图册.html#tang">唐式研究 ↗</a></p><div class="op">naroof::qing_assembly::1.0</div></div></article>
+<article id="NaQingFit"><a class="visual" href="清式门窗与天花.html"><img src="images/qianqing/fit.webp" alt="三间一门，两侧槛窗，打开图册"></a>
+<div class="copy"><div class="meta">NaQingFit　/　1.0　·　1 份工程</div>
+<h2>清式门窗与天花</h2><p>按柱距、柱径和枋下净高排实榻门、槛窗和井口天花。门扇带着五金转动，可做单件，也能排三间、五间和七间。</p>
+<div class="links"><a class="main" href="清式门窗与天花.html">浏览图册 ↗</a><a href="清式门窗与天花使用说明.md">使用说明</a><a download href="../assets/otls/NaQingFit.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaQingFit.hip" title="NaQingFit.hip">三间一门</a></div>
+<p class="detail"><a href="清式门窗与天花.html#pull">看门环与门钉 ↗</a>　<a href="清式门窗与天花.html#lotus">仰看井口天花 ↗</a></p><div class="op">naroof::qing_fit::1.0</div></div></article>
+<article id="NaRoof_Qianqing"><a class="visual" href="乾清门图册.html"><img src="images/qianqing/court.webp" alt="乾清门研究样板"></a>
+<div class="copy"><div class="meta">NaRoof_Qianqing　/　5.0　·　1 份工程</div>
+<h2>乾清门 · 研究样板</h2><p>单独保留第 05 版的调查尺度、梁架和门窗。做通用清式建筑时，从清式营造的柱网开始。</p>
+<div class="links"><a class="main" href="乾清门图册.html">模型图册 ↗</a><a href="乾清门研究.md">研究说明</a><a download href="../assets/otls/NaRoof_Qianqing.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaRoof_Qianqing.hip" title="NaRoof_Qianqing.hip">乾清门研究工程</a></div>
+<p class="detail">保留调查记录和推演的分界。通用联动样板另见 <a download href="../examples/NaQing_Qianqing.hip">NaQing_Qianqing.hip</a>。</p><div class="op">naroof::qianqing_study::5.0</div></div></article>
+<article id="NaRoof"><a class="visual" href="屋顶图册.html"><img src="images/teal.webp" alt="亭榭与屋顶实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaRoof　/　3.0　·　1 份工程</div>
+<h2>亭榭与屋顶</h2><p>庑殿、歇山和四角、六角、八角攒尖。可连同柱架和亭座一起生成。</p>
+<div class="links"><a class="main" href="屋顶图册.html">浏览图册 ↗</a><a href="使用说明.md">使用说明</a><a download href="../assets/otls/NaRoof.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaRoof.hip" title="NaRoof.hip">亭榭主工程</a></div>
+<p class="detail">屋脊保留简洁做法，没有加入鸟兽。</p><div class="op">naroof::roof::3.0</div></div></article>
+<article id="NaTower"><a class="visual" href="多层楼阁图册.html"><img src="images/tower/double.webp" alt="多层楼阁实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaTower　/　1.0　·　6 份工程</div>
+<h2>多层楼阁</h2><p>做一至四层的楼阁，调收分和腰檐，选择木梯、平座、栏杆和各层门窗。</p>
+<div class="links"><a class="main" href="多层楼阁图册.html">浏览图册 ↗</a><a href="多层楼阁使用说明.md">使用说明</a><a download href="../assets/otls/NaTower.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaTower.hip" title="NaTower.hip">两层歇山</a><a download href="../examples/NaTower_Three.hip" title="NaTower_Three.hip">三层庑殿</a><a download href="../examples/NaTower_Hex.hip" title="NaTower_Hex.hip">六角阁</a><a download href="../examples/NaTower_Oct.hip" title="NaTower_Oct.hip">八角阁</a><a download href="../examples/NaTower_Loft.hip" title="NaTower_Loft.hip">敞阁</a><a download href="../examples/NaTower_Study.hip" title="NaTower_Study.hip">楼层分解</a></div>
+<p class="detail">高细节整楼面数较多。先调轮廓，近景再单独加细。</p><div class="op">naroof::tower::1.0</div></div></article>
+<article id="NaCorridor"><a class="visual" href="中式游廊图册.html"><img src="images/corridor/bend.webp" alt="中式游廊实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaCorridor　/　1.0　·　5 份工程</div>
+<h2>中式游廊</h2><p>沿一条线搭廊。试着移动引导点，让柱梁、坐凳和屋顶一起转弯，在高差处铺出石阶。</p>
+<div class="links"><a class="main" href="中式游廊图册.html">浏览图册 ↗</a><a href="中式游廊使用说明.md">使用说明</a><a download href="../assets/otls/NaCorridor.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaCorridor.hip" title="NaCorridor.hip">直角折廊</a><a download href="../examples/NaCorridor_Straight.hip" title="NaCorridor_Straight.hip">金瓦直廊</a><a download href="../examples/NaCorridor_Arc.hip" title="NaCorridor_Arc.hip">弧形曲廊</a><a download href="../examples/NaCorridor_Hill.hip" title="NaCorridor_Hill.hip">爬山廊</a><a download href="../examples/NaCorridor_Path.hip" title="NaCorridor_Path.hip">自定折线</a></div>
+<p class="detail">单条开放路径可用。闭合回廊、岔路和跨建筑接檐仍需手工处理。</p><div class="op">naroof::corridor::1.0</div></div></article>
+<article id="NaScreen"><a class="visual" href="门窗与墙体图册.html"><img src="images/screen/hall.webp" alt="门窗与墙体实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaScreen　/　1.0　·　5 份工程</div>
+<h2>门窗与墙体</h2><p>按柱间尺寸布置门扇、支窗、棂格和墙面，可调开启角度。</p>
+<div class="links"><a class="main" href="门窗与墙体图册.html">浏览图册 ↗</a><a href="门窗与墙体使用说明.md">使用说明</a><a download href="../assets/otls/NaScreen.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaScreen.hip" title="NaScreen.hip">三开间</a><a download href="../examples/NaScreen_Door.hip" title="NaScreen_Door.hip">隔扇门</a><a download href="../examples/NaScreen_Window.hip" title="NaScreen_Window.hip">支摘窗</a><a download href="../examples/NaScreen_Wall.hip" title="NaScreen_Wall.hip">墙体</a><a download href="../examples/NaScreen_Hall.hip" title="NaScreen_Hall.hip">厅堂试装</a></div>
+<p class="detail">厅堂示例组合屋顶、石作和门窗，可逐个调整。</p><div class="op">naroof::screen::1.0</div></div></article>
+<article id="NaWall"><a class="visual" href="院墙与园林门洞图册.html#court"><img src="images/wall/court.webp" alt="双月洞门与六角亭合院实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaWall　/　1.0　·　6 份工程</div>
+<h2>院墙与园林门洞</h2><p>沿折线布置粉墙黛瓦，在墙上开月洞门、海棠门、八角门和圆角方门。试着移动门心，看两边怎样重新排窗。</p>
+<div class="links"><a class="main" href="院墙与园林门洞图册.html">浏览图册 ↗</a><a href="院墙与园林门洞使用说明.md">使用说明</a><a download href="../assets/otls/NaWall.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaWall.hip" title="NaWall.hip">月洞门</a><a download href="../examples/NaWall_Begonia.hip" title="NaWall_Begonia.hip">海棠门</a><a download href="../examples/NaWall_Oct.hip" title="NaWall_Oct.hip">八角门</a><a download href="../examples/NaWall_Window.hip" title="NaWall_Window.hip">四式漏窗</a><a download href="../examples/NaWall_Path.hip" title="NaWall_Path.hip">折线院墙</a><a download href="../examples/NaWall_Court.hip" title="NaWall_Court.hip">六角亭合院</a></div>
+<p class="detail"><a href="院墙与园林门洞图册.html#framed">隔门望亭 ↗</a>　<a href="院墙与园林门洞图册.html#clear">装棂前后对比 ↗</a>　支持水平开线和闭合折线。</p><div class="op">naroof::wall::1.0</div></div></article>
+<article id="NaPave"><a class="visual" href="园林铺地与园路图册.html"><img src="images/paving/lotus.webp" alt="莲瓣团花和回纹围边，打开铺地图册"></a>
+<div class="copy"><div class="meta">NaPave　/　1.0　·　6 份工程</div>
+<h2>园林铺地与园路</h2><p>青石板、金砖、冰裂纹和散铺卵石都可以逐块生成。移动园路折线，看看团花和围边怎样随弯道排布。</p>
+<div class="links"><a class="main" href="园林铺地与园路图册.html">浏览图册 ↗</a><a href="园林铺地与园路使用说明.md">使用说明</a><a download href="../assets/otls/NaPave.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaPave.hip" title="NaPave.hip">莲瓣团花</a><a download href="../examples/NaPave_Stone.hip" title="NaPave_Stone.hip">青石板</a><a download href="../examples/NaPave_Brick.hip" title="NaPave_Brick.hip">金砖方铺</a><a download href="../examples/NaPave_Pebble.hip" title="NaPave_Pebble.hip">卵石梅花</a><a download href="../examples/NaPave_Path.hip" title="NaPave_Path.hip">三弯园路</a><a download href="../examples/NaPave_Court.hip" title="NaPave_Court.hip">六角亭铺地</a></div>
+<p class="detail"><a href="园林铺地与园路图册.html#inside">亭旁看铺地 ↗</a>　<a href="园林铺地与园路图册.html#walk">行走面对比 ↗</a>　支持水平开放折线。</p><div class="op">naroof::paving::1.0</div></div></article>
+<article id="NaStone"><a class="visual" href="石阶与须弥座图册.html"><img src="images/stone/terrace.webp" alt="石阶与须弥座实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaStone　/　1.0　·　5 份工程</div>
+<h2>石阶与须弥座</h2><p>单独做石阶、御路和台基，也可对照亭座、桥头的组合方式。</p>
+<div class="links"><a class="main" href="石阶与须弥座图册.html">浏览图册 ↗</a><a href="石阶与须弥座使用说明.md">使用说明</a><a download href="../assets/otls/NaStone.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaStone.hip" title="NaStone.hip">单层台基</a><a download href="../examples/NaStone_Steps.hip" title="NaStone_Steps.hip">精雕石阶</a><a download href="../examples/NaStone_Double.hip" title="NaStone_Double.hip">双层台基</a><a download href="../examples/NaStone_Court.hip" title="NaStone_Court.hip">亭座</a><a download href="../examples/NaStone_Bridge.hip" title="NaStone_Bridge.hip">桥头</a></div>
+<p class="detail">台基与石阶已有接合示例。实际场地高程仍需自行指定。</p><div class="op">naroof::stone::1.0</div></div></article>
+<article id="NaRail"><a class="visual" href="汉白玉栏杆图册.html"><img src="images/rail/relief.webp" alt="汉白玉栏杆实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaRail　/　1.0　·　2 份工程</div>
+<h2>汉白玉栏杆</h2><p>排布望柱与栏板，沿直线、转角、台阶或亭座边缘留出入口。</p>
+<div class="links"><a class="main" href="汉白玉栏杆图册.html">浏览图册 ↗</a><a href="汉白玉栏杆使用说明.md">使用说明</a><a download href="../assets/otls/NaRail.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaRail.hip" title="NaRail.hip">石栏主工程</a><a download href="../examples/NaRail_Court.hip" title="NaRail_Court.hip">六角亭试装</a></div>
+<p class="detail">试装示例可以查看栏杆怎样配合六角亭。</p><div class="op">naroof::stone_rail::1.0</div></div></article>
+<article id="NaPaifang"><a class="visual" href="木桥廊桥与牌坊图册.html#gate"><img src="images/timber/gate.webp" alt="牌坊实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaPaifang　/　1.0　·　3 份工程</div>
+<h2>牌坊</h2><p>从一间二柱到五间六柱，选楼顶式或冲天式。题字可改，正反两面都有立体字。</p>
+<div class="links"><a class="main" href="木桥廊桥与牌坊图册.html#gate">浏览图册 ↗</a><a href="木桥廊桥与牌坊使用说明.md">使用说明</a><a download href="../assets/otls/NaPaifang.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaPaifang.hip" title="NaPaifang.hip">三间金瓦</a><a download href="../examples/NaPaifang_Single.hip" title="NaPaifang_Single.hip">听雨小坊</a><a download href="../examples/NaPaifang_Five.hip" title="NaPaifang_Five.hip">冲天式石坊</a></div>
+<p class="detail"><a href="木桥廊桥与牌坊图册.html#gold">看匾额 ↗</a>　<a href="木桥廊桥与牌坊图册.html#stone">看抱鼓石 ↗</a></p><div class="op">naroof::paifang::1.0</div></div></article>
+<article id="NaBridge"><a class="visual" href="石桥图册.html"><img src="images/bridge/multi.webp" alt="石桥实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaBridge　/　1.0　·　3 份工程</div>
+<h2>石桥</h2><p>从平梁到多孔拱桥，调桥面宽度、孔数和两侧石栏。</p>
+<div class="links"><a class="main" href="石桥图册.html">浏览图册 ↗</a><a href="石桥使用说明.md">使用说明</a><a download href="../assets/otls/NaBridge.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaBridge.hip" title="NaBridge.hip">单孔拱桥</a><a download href="../examples/NaBridge_Flat.hip" title="NaBridge_Flat.hip">平桥</a><a download href="../examples/NaBridge_Multi.hip" title="NaBridge_Multi.hip">多孔拱桥</a></div>
+<p class="detail">已覆盖平桥与石拱桥。木构桥另见<a href="#NaWoodBridge">木桥</a>和<a href="#NaCoveredBridge">廊桥</a>。</p><div class="op">naroof::bridge::1.0</div></div></article>
+<article id="NaWoodBridge"><a class="visual" href="木桥廊桥与牌坊图册.html#wood"><img src="images/timber/wood.webp" alt="木桥实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaWoodBridge　/　1.0　·　2 份工程</div>
+<h2>木桥</h2><p>朱漆单跨拱桥或栗木平桥。调整桥面起伏，再换桥下木拱和排桩。桥面、桥台、木构和栏杆可以分开输出。</p>
+<div class="links"><a class="main" href="木桥廊桥与牌坊图册.html#wood">浏览图册 ↗</a><a href="木桥廊桥与牌坊使用说明.md">使用说明</a><a download href="../assets/otls/NaWoodBridge.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaWoodBridge.hip" title="NaWoodBridge.hip">朱漆拱桥</a><a download href="../examples/NaWoodBridge_Flat.hip" title="NaWoodBridge_Flat.hip">栗木平桥</a></div>
+<p class="detail"><a href="木桥廊桥与牌坊图册.html#rail">看望柱与套方栏 ↗</a>　<a href="木桥廊桥与牌坊图册.html#truss">拆看木拱 ↗</a></p><div class="op">naroof::wood_bridge::1.0</div></div></article>
+<article id="NaCoveredBridge"><a class="visual" href="木桥廊桥与牌坊图册.html#covered"><img src="images/timber/covered.webp" alt="廊桥实模渲染，打开图册"></a>
+<div class="copy"><div class="meta">NaCoveredBridge　/　1.0　·　2 份工程</div>
+<h2>廊桥</h2><p>桥下按跨数排拱，桥上按柱距排廊。左右两侧都能单独选择长凳、回纹坐凳或直棂栏杆。</p>
+<div class="links"><a class="main" href="木桥廊桥与牌坊图册.html#covered">浏览图册 ↗</a><a href="木桥廊桥与牌坊使用说明.md">使用说明</a><a download href="../assets/otls/NaCoveredBridge.hda">独立 HDA</a></div>
+<div class="files"><a download href="../examples/NaCoveredBridge.hip" title="NaCoveredBridge.hip">青瓦双跨</a><a download href="../examples/NaCoveredBridge_Creek.hip" title="NaCoveredBridge_Creek.hip">溪上单跨</a></div>
+<p class="detail"><a href="木桥廊桥与牌坊图册.html#passage">走进廊桥 ↗</a>　<a href="木桥廊桥与牌坊图册.html#bare">拆看廊架 ↗</a></p><div class="op">naroof::covered_bridge::1.0</div></div></article></div>
+    <details><summary>复制到新电脑时需要带哪些文件</summary>
+    <p>请完整解压。复制示例时把 examples 里的 materials 文件夹一起带走，保持与工程文件同级。牌坊题字默认使用 Windows 楷体 simkai.ttf，换机后缺字可选其他中文字体，或清空题字。字体文件没有装进包内。</p>
+    <p>卡片底部列出了精确节点名称。示例已经内嵌资产。浏览器如果下载了单个工程，请从解压目录直接打开原 HIP，避免找不到配套贴图。</p>
+    <p>本包包含 15 个通用工具和一份乾清门研究样板。唐式与清式分别使用自己的尺度。部件有推演和简化，图册采用实模重新布光渲染。应用于实时场景前仍要依据具体目标核对面数与材质。</p></details>
+    <footer><p>Houdini 22.0.368 后台复核　·　<a href="../tools/verify.py">工程与节点检查脚本</a>　·　<a href="../README.md">文件清单和使用边界</a></p><a href="#">返回顶部 ↑</a></footer></main></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内槽铺作与两山梁架 · 唐式殿堂 1.6 | NaRoof</title>
+<style>
+:root{--ink:#242c2b;--paper:#f7f4ed;--mute:#61655f;--line:#d7d2c6;--red:#953d25;--song:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 2rem;max-width:1600px;color:var(--ink);background:var(--paper);font:15px/1.75 "Microsoft YaHei",sans-serif}
+header,nav,.row,footer,.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.35rem}
+header,footer{padding:1.3rem 0;border-bottom:1px solid var(--line);font-size:14px}b{letter-spacing:.07em}
+a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--song);line-height:1.32;letter-spacing:.06em}h1{font-size:clamp(34px,3.9vw,62px)}h2{font-size:clamp(26px,2.55vw,42px)}
+.head{padding:2.25rem 0 1.6rem;align-items:flex-end}.head p{max-width:43em;flex:1 1 18rem;color:var(--mute)}
+small{display:block;letter-spacing:.12em;font-size:12px;color:var(--red);margin-bottom:.55em}
+#interactive:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,27%);background:#eeebe3}
+.stage{position:relative;background:radial-gradient(ellipse at 48% 47%,#414d57,#202935);min-height:clamp(460px,62vh,690px);overflow:hidden;color:#f6efe4}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+:focus-visible{outline:3px solid #bc8650;outline-offset:1px}canvas:focus-visible{outline-offset:-4px}
+.badge,.tools{position:absolute;display:flex;align-items:center;gap:.6em;left:1rem;color:#f8eee0;font-size:13px}.badge{top:.9rem;letter-spacing:.08em;pointer-events:none}.tools{bottom:1rem}
+.tools button{color:inherit;background:#1b252dcc;border:1px solid #717d85;padding:.25rem .66rem}
+aside{padding:clamp(16px,1.65vw,28px);display:grid;gap:.85rem;align-content:center;min-width:0}
+label{font-size:13px;font-weight:bold;display:block}select,input,button{font:inherit;color:inherit;min-width:0;cursor:pointer}
+select,input{width:100%;margin:.38rem 0 0}select,button{background:var(--paper);border:1px solid #c4bdae;border-radius:3px;padding:.58em .75em}
+select{font-size:14px;font-weight:400;max-width:100%}input{accent-color:var(--red);display:block;margin:.75rem 0}output{font-weight:400;float:right;color:var(--red)}
+button:hover,button.main,.tools button:hover{color:white;background:var(--red);border-color:var(--red)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#focusNote{border-top:1px solid var(--line);padding-top:.9em;min-height:6.3em;color:#424744;font-size:14px}
+.note,figcaption,.row{color:var(--mute);font-size:14px}.note,.row{padding-top:.75em}.note a{white-space:nowrap}
+section.plates{border-top:1px solid var(--line);margin-top:3em;scroll-margin-top:1rem}
+.plates .head{gap:1em 3em}.plates .head p{max-width:36em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.25rem}.pair a{display:block;background:#333e49;overflow:hidden}
+figure img{display:block;width:100%;height:clamp(270px,29vw,445px);object-fit:contain;transition:transform .25s}
+figure a:hover img{transform:scale(1.025)}
+figcaption{padding-top:.65rem}figcaption strong{display:block;color:var(--ink);font-weight:600;font-size:16px}
+figure:only-child,figure:last-child:nth-child(odd){grid-column:1/-1}figure:last-child:nth-child(odd) img{height:clamp(300px,38vw,595px)}
+footer{margin-top:3em;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:780px){body{padding:0 4vw 1em}header nav{gap:.4em 1em}.head{padding:1.6rem 0 1rem}#interactive:not([hidden]){grid-template-columns:100%}.stage{min-height:370px;height:52vh}.pair{grid-template-columns:1fr}figure img,figure:last-child:nth-child(odd) img{height:auto;max-height:75vh}aside{gap:.55rem}#focusNote{min-height:0}section.plates{margin-top:2em}.tools{gap:.4em;left:.65rem}nav{font-size:13px}}
+@media(max-width:480px){.tools{font-size:12px;gap:.35em}.tools button{padding:.32em .52em}}@media(max-width:350px){.tools{font-size:11px;gap:.3em}.tools button{padding:.3em .37em}}
+@media(prefers-reduced-motion:reduce){figure img{transition:none}}
+</style></head>
+<body id="top"><header><b>NaRoof　/　唐式殿堂</b><nav><a href="#photos">看实渲 ↓</a><a href="唐式殿堂使用说明.md">取值与出处</a><a href="唐式梁架承托.html">梁头与草架</a><a href="唐式殿堂图册.html">整殿图册</a><a href="index.html">总览 ↗</a></nav></header>
+<main><div class="head"><div><small>NaTang　/　1.6　　木作细部</small><h1>内槽与两山</h1></div><p>先拆开山面三道丁栿，看上层梁架怎样托住脊槫。切到内槽转角，转动模型，从下方看斜栱怎样与两边的栱交接。</p></div>
+<div id="interactive">
+<div class="stage"><canvas id="modelView" tabindex="0" aria-label="榫卯三维模型，方向键旋转，加减键缩放，Home 键复位"></canvas>
+<div class="badge">三维拆看　/　<span id="pieceCount"></span></div><div class="tools"><button id="minus" aria-label="缩小">−</button><span id="zoomLevel">100%</span><button id="plus" aria-label="放大">＋</button><button id="extent">看全件</button><button id="under">仰看</button><button id="home">视角复位</button></div></div>
+<aside><label>查看构造<select id="assembly"><option value="1-43">庑殿 · 丁栿与太平梁</option><option value="0-44">歇山 · 丁栿与门系头栿</option><option value="1-39">内槽 · 柱头四跳</option><option value="1-40">内槽 · 两山中柱</option><option value="1-41">内槽 · 转角斜栱</option><option value="1-42">内槽 · 补间铺作</option></select></label>
+<label>单独查看<select id="member"></select></label>
+<label>拆看间距<output id="amount" for="space"></output><input id="space" type="range" min="0" max="50" step="1" value="21"></label>
+<div class="duo"><button class="main" id="closeFit">合拢</button><button id="split">分层拆开</button></div><p id="focusNote"></p>
+</aside></div>
+<p class="note" id="fallback" hidden>当前浏览器没有启用三维预览。可直接查看下方实渲，或在 Houdini 内调整拆看间距。</p>
+<div class="row"><span>拖动旋转，滚轮缩放，按住 Shift 拖动平移。上方使用简化着色。拆件运动仅用于观察。</span><nav><a href="../examples/NaTang_Nanchan.hip">南禅寺 HIP</a><a href="../examples/NaTang_Foguang.hip">佛光寺 HIP</a><a href="../assets/otls/NaTang.hda">独立节点 HDA</a></nav></div>
+<div id="photos" class="note">下图使用 Houdini 导出的实模，由 Blender Cycles 重新布光并添加木纹。点击图片看原尺寸。</div>
+<nav class="note" aria-label="图版导航"><a href="#plate-1">01　从殿内看</a><a href="#plate-2">02　内槽四种铺作</a><a href="#plate-3">03　庑殿两山</a><a href="#plate-4">04　歇山两山</a><a href="#plate-5">05　通用柱网</a></nav>
+<section class="plates" id="plate-1"><div class="head"><div><small>01　/　佛光寺型 · 从殿内看</small><h2>沿着内柱抬头看</h2></div><p>内槽是内圈柱子围出的空间。先看天花下的明梁，再沿斜向伸出的栱，找到两边天花交接的位置。</p></div><div class="pair"><figure id="foinnerhall"><a href="images/tang/ends/foinnerhall.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foinnerhall.webp" alt="内槽平闇"></a><figcaption><strong>内槽平闇</strong>格状天花托在四边的平棊枋上。视线右侧是外槽，屋面和墙体已隐藏。</figcaption></figure>
+<figure id="foaisle"><a href="images/tang/ends/foaisle.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foaisle.webp" alt="内角仰视"></a><figcaption><strong>内角仰视</strong>两面枋在一只栌斗上转折。斜出的华栱正对两道天花边框的交点。</figcaption></figure>
+<figure id="foviewer"><a href="images/tang/ends/foviewer.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foviewer.webp" alt="内柱上方"></a><figcaption><strong>内柱上方</strong>前后内柱朝殿心逐跳出挑。柱头和第四跳一起承托四椽明栿。</figcaption></figure>
+<figure id="foinside"><a href="images/tang/ends/foinside.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foinside.webp" alt="四跳铺作"></a><figcaption><strong>四跳铺作</strong>把大梁和周围的枋隐去。两处梁下的垫木高度随削肩而变。</figcaption></figure></div></section>
+<section class="plates" id="plate-2"><div class="head"><div><small>02　/　佛光寺型 · 内槽四种铺作</small><h2>每一朵都跟着所托的木件走</h2></div><p>跳指从柱心向外逐次挑伸。前后柱上出四跳，山面中柱出三跳，后续小斗留在原位叠高。补间铺作从枋上起挑。</p></div><div class="pair"><figure id="fostack"><a href="images/tang/ends/fostack.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fostack.webp" alt="前后柱头 · 分层"></a><figcaption><strong>前后柱头 · 分层</strong>四层栱逐次挑远。单看一层，可以看到横栱和华栱的互补交口。</figcaption></figure>
+<figure id="foside"><a href="images/tang/ends/foside.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foside.webp" alt="两山中柱 · 三跳"></a><figcaption><strong>两山中柱 · 三跳</strong>第三跳以上同线叠托，顶上改用短栱托住天花边框。</figcaption></figure>
+<figure id="fomitred"><a href="images/tang/ends/fomitred.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fomitred.webp" alt="转角 · 合拢"></a><figcaption><strong>转角 · 合拢</strong>正交的两根横栱与沿角线伸出的斜栱共用一个斗口。</figcaption></figure>
+<figure id="fospokes"><a href="images/tang/ends/fospokes.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fospokes.webp" alt="转角 · 分层"></a><figcaption><strong>转角 · 分层</strong>斜栱在第三层缩回到上一跳的轴线，再向上接翼形栱头。</figcaption></figure>
+<figure id="fobetween"><a href="images/tang/ends/fobetween.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fobetween.webp" alt="柱间 · 从枋上起跳"></a><figcaption><strong>柱间 · 从枋上起跳</strong>下端不再设柱头栌斗。改变开间后，整组跟着柱间的中心移动。</figcaption></figure>
+<figure id="foframe"><a href="images/tang/ends/foframe.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foframe.webp" alt="七间 · 卸瓦与天花"></a><figcaption><strong>七间 · 卸瓦与天花</strong>从外柱到内柱看整圈承托。这里保留柱、铺作与梁架，省去瓦面、椽和围护。</figcaption></figure></div></section>
+<section class="plates" id="plate-3"><div class="head"><div><small>03　/　佛光寺型 · 庑殿两山</small><h2>三道丁栿怎样接到脊下</h2></div><p>丁栿从山面接向横架。中间一路承上平槫，两侧两路通过短柱承太平梁。太平梁与常规平梁平行，梁上叉手托脊。</p></div><div class="pair"><figure id="fohipend"><a href="images/tang/ends/fohipend.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fohipend.webp" alt="山面上层 · 装配"></a><figcaption><strong>山面上层 · 装配</strong>前后两榀草架之间有三道平行的丁栿。圆槫已隐藏，可看清中路短柱的上口。</figcaption></figure>
+<figure id="fohipapart"><a href="images/tang/ends/fohipapart.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fohipapart.webp" alt="山面上层 · 分层"></a><figcaption><strong>山面上层 · 分层</strong>抬起太平梁和三道丁栿，可以看到两边各三个槽口。</figcaption></figure>
+<figure id="fohipnotch"><a href="images/tang/ends/fohipnotch.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fohipnotch.webp" alt="搭口近看"></a><figcaption><strong>搭口近看</strong>调节山面丁栿搭接留厚时，梁端的下口和承梁木的上口同时改变。</figcaption></figure>
+<figure id="foaxial"><a href="images/tang/ends/foaxial.webp"><img loading="lazy" decoding="async" src="images/tang/ends/foaxial.webp" alt="山面回转 · 连同槫檩"></a><figcaption><strong>山面回转 · 连同槫檩</strong>圆槫在四角斜切相接。这里单看梁架，不显示底下的铺作与柱子。</figcaption></figure></div></section>
+<section class="plates" id="plate-4"><div class="head"><div><small>04　/　南禅寺型 · 歇山两山</small><h2>从山面接回通长大梁</h2></div><p>四椽栿上叠一根缴背。山面的丁栿搭在缴背上，另一端与里转横栱相交。两根搭牵把平梁和门系头栿连在一起。</p></div><div class="pair"><figure id="nanreturn"><a href="images/tang/ends/nanreturn.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nanreturn.webp" alt="一侧山架 · 合拢"></a><figcaption><strong>一侧山架 · 合拢</strong>两道丁栿上有短柱。更高的门系头栿背上安驼峰，承接脊槫的外伸段。</figcaption></figure>
+<figure id="nanspread"><a href="images/tang/ends/nanspread.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nanspread.webp" alt="一侧山架 · 分层"></a><figcaption><strong>一侧山架 · 分层</strong>分开看两根短柱的上下承面。构件的位置由实际收山和进深共同确定。</figcaption></figure>
+<figure id="nanhoused"><a href="images/tang/ends/nanhoused.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nanhoused.webp" alt="丁栿端头"></a><figcaption><strong>丁栿端头</strong>下口与山面第二跳上的横栱相交。单独拆开后，可以对照下口的留厚和旁边的肩部。</figcaption></figure>
+<figure id="nanhead"><a href="images/tang/ends/nanhead.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nanhead.webp" alt="上层驼峰和替木"></a><figcaption><strong>上层驼峰和替木</strong>驼峰上安斗，斗口承替木。脊槫在此图中已隐藏。</figcaption></figure>
+<figure id="nanloft"><a href="images/tang/ends/nanloft.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nanloft.webp" alt="山架就位"></a><figcaption><strong>山架就位</strong>从山面向殿内看，短柱、搭牵和通长大梁同时就位。</figcaption></figure>
+<figure id="nangablebay"><a href="images/tang/ends/nangablebay.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nangablebay.webp" alt="从梁下仰看"></a><figcaption><strong>从梁下仰看</strong>顺着伸向山面的构件可以看到后面的平梁和叉手。</figcaption></figure></div></section>
+<section class="plates" id="plate-5"><div class="head"><div><small>05　/　两种殿型 · 通用柱网</small><h2>换一组开间再看</h2></div><p>同一生成器，切换殿型和柱网即可重排。局部搭口的深度、个别承垫和切口轮廓含推演，图册用于核对三维模型。</p></div><div class="pair"><figure id="nanframe"><a href="images/tang/ends/nanframe.webp"><img loading="lazy" decoding="async" src="images/tang/ends/nanframe.webp" alt="三间歇山 · 内部无柱"></a><figcaption><strong>三间歇山 · 内部无柱</strong>两架通长四椽栿之外，两山分别加设门系头栿。</figcaption></figure>
+<figure id="fofiveend"><a href="images/tang/ends/fofiveend.webp"><img loading="lazy" decoding="async" src="images/tang/ends/fofiveend.webp" alt="五间庑殿 · 派生组合"></a><figcaption><strong>五间庑殿 · 派生组合</strong>调窄尽间与中部开间，减小进深。内柱、补间与山架随柱网重排。</figcaption></figure></div></section>
+</main>
+<footer><span>NaTang 1.6　/　Houdini 22</span><nav><a href="唐式殿堂使用说明.md">研究说明</a><a href="#top">回到三维拆看 ↑</a></nav></footer>
+<script src="images/tang/ends/parts.js"></script><script src="../src/tang/view_joints.js"></script>
+<footer style="padding:1.5rem;text-align:center"><a href="index.html">NaArch　/　全部图册</a></footer></body></html>

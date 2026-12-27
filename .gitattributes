@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.hip binary
+*.hda binary
+*.jpg binary
+*.webp binary
+*.png binary
+*.svg text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.html text eol=lf
